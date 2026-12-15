@@ -4,11 +4,33 @@ chroma_db/
 qdrant_storage/
 *.faiss
 *.index
+*.parquet
+*.jsonl
+*.db
+*.sqlite*
+*.duckdb
+*.zip
+*.tar.gz
 
-# Python bytecode & virtual environments
+# Model weights, caches & logs
+models/
+.cache/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+logs/
+*.log
+
+# Python bytecode, packaging & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+build/
+dist/
 .venv/
 venv/
 ENV/

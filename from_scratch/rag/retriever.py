@@ -1,6 +1,6 @@
 import numpy as np
 
-from rag.embedder import embed
+from .embedder import embed
 
 
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:

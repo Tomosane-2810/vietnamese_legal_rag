@@ -1,0 +1,32 @@
+data:
+  corpus_path: "data/doanh_nghiep_corpus.jsonl"
+
+chunking:
+  max_words_per_chunk: 180
+  fallback_chunk_size: 1000
+  fallback_chunk_overlap: 150
+
+embedding:
+  model_name: "BAAI/bge-m3"
+  device: "auto"
+  batch_size: 32
+  normalize: true
+
+qdrant:
+  mode: "local"
+  path: "qdrant_storage"
+  url: null
+  collection_name: "vietnamese_legal_doanh_nghiep"
+
+retrieval:
+  top_k: 5
+  score_threshold: null
+
+llm:
+  provider: "ollama"
+  model: "qwen2.5:7b"
+  temperature: 0.1
+  max_tokens: 1024
+  timeout: 120.0
+  ollama_base_url: "http://localhost:11434"
+  openai_base_url: "https://api.openai.com/v1"
