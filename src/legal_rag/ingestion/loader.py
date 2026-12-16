@@ -23,7 +23,7 @@ def load_jsonl_corpus(path: str | Path, limit: int | None = None) -> list[LegalD
     """Load Vietnamese legal documents from a JSONL file."""
     corpus_path = Path(path)
     if not corpus_path.exists():
-        raise FileNotFoundError(f"Không tìm thấy file corpus: {corpus_path}")
+        raise FileNotFoundError(f"Corpus file not found: {corpus_path}")
     if limit is not None and limit <= 0:
         return []
 

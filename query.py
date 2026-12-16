@@ -19,39 +19,39 @@ def parse_args() -> argparse.Namespace:
         "question",
         nargs="?",
         default=None,
-        help="Câu hỏi pháp luật (bỏ trống để mở chế độ hỏi đáp tương tác)",
+        help="Legal question to ask (omit to enter interactive REPL mode)",
     )
     parser.add_argument(
         "--config",
         default=None,
-        help="Đường dẫn tới file config YAML (mặc định: CONFIG_PATH hoặc config.yaml)",
+        help="Path to YAML config file (default: CONFIG_PATH or config.yaml)",
     )
     parser.add_argument(
         "--top-k",
         type=int,
         default=None,
-        help="Số lượng chunk truy xuất (mặc định lấy từ config.yaml)",
+        help="Number of chunks to retrieve (defaults to config.yaml)",
     )
     parser.add_argument(
         "--provider",
         choices=["gemini", "openai", "ollama", "none"],
         default=None,
-        help="Ghi đè LLM provider (gemini/openai/ollama/none)",
+        help="Override LLM provider (gemini/openai/ollama/none)",
     )
     parser.add_argument(
         "--legal-type",
         default=None,
-        help="Lọc theo loại văn bản (vd: 'Luật', 'Nghị định', 'Thông tư')",
+        help="Filter by document type (e.g. 'Luật', 'Nghị định', 'Thông tư')",
     )
     parser.add_argument(
         "--year",
         default=None,
-        help="Lọc theo năm ban hành (vd: '2026')",
+        help="Filter by issuance year (e.g. '2026')",
     )
     parser.add_argument(
         "--show-context",
         action="store_true",
-        help="Hiển thị nội dung các chunk được truy xuất kèm điểm số",
+        help="Print retrieved chunk contents and similarity scores",
     )
     return parser.parse_args()
 
@@ -63,14 +63,14 @@ def _display_results(
     chunks: list[RetrievedChunk],
     show_context: bool,
 ) -> None:
-    console.print(Panel(answer, title=f"Trả lời: {query}", border_style="green"))
+    console.print(Panel(answer, title=f"Answer: {query}", border_style="green"))
 
-    table = Table(title="Nguồn trích dẫn được truy xuất")
+    table = Table(title="Retrieved Citations")
     table.add_column("#", style="dim", width=3)
-    table.add_column("Trích dẫn", style="cyan")
-    table.add_column("Điểm", style="magenta", justify="right", width=8)
-    table.add_column("Loại / Năm", style="yellow", width=16)
-    table.add_column("Tên văn bản")
+    table.add_column("Citation", style="cyan")
+    table.add_column("Score", style="magenta", justify="right", width=8)
+    table.add_column("Type / Year", style="yellow", width=16)
+    table.add_column("Document Title")
 
     for idx, chunk in enumerate(chunks, start=1):
         legal_type = str(chunk.metadata.get("legal_type", ""))
@@ -106,7 +106,7 @@ def main() -> None:
     settings = load_settings(args.config)
     top_k = args.top_k if args.top_k is not None else settings.retrieval.top_k
     if top_k <= 0:
-        raise ValueError(f"--top-k phải > 0 (nhận được {top_k})")
+        raise ValueError(f"--top-k must be > 0 (got {top_k})")
 
     embedder = BGEEmbedder(
         model_name=settings.embedding.model_name,
@@ -139,12 +139,12 @@ def main() -> None:
             handle_query(args.question)
         else:
             console.print(
-                "[bold cyan]Chế độ hỏi đáp tương tác[/bold cyan] "
-                f"(provider={llm_client.provider}, top_k={top_k}). Gõ `exit` hoặc `quit` để thoát."
+                "[bold cyan]Interactive Q&A mode[/bold cyan] "
+                f"(provider={llm_client.provider}, top_k={top_k}). Type `exit` or `quit` to stop."
             )
             while True:
                 try:
-                    question = console.input("\n[bold yellow]Câu hỏi > [/bold yellow]").strip()
+                    question = console.input("\n[bold yellow]Question > [/bold yellow]").strip()
                 except (EOFError, KeyboardInterrupt):
                     break
                 if not question:

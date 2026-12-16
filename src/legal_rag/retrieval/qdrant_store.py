@@ -44,7 +44,7 @@ class QdrantVectorStore:
             self.client = QdrantClient(path=str(storage_path))
         elif mode == "remote":
             if not url:
-                raise ValueError("Cần cấu hình `qdrant.url` khi `qdrant.mode = 'remote'`.")
+                raise ValueError("`qdrant.url` must be set when `qdrant.mode = 'remote'`.")
             self.client = QdrantClient(url=url, api_key=api_key)
         else:
             raise ValueError(f"Unsupported qdrant.mode: {mode}")
@@ -70,7 +70,7 @@ class QdrantVectorStore:
     ) -> None:
         """Upsert chunk vectors and metadata payloads into Qdrant in batches."""
         if len(chunks) != len(embeddings):
-            raise ValueError("Số lượng chunks và embeddings phải bằng nhau.")
+            raise ValueError("Number of chunks and embeddings must match.")
 
         for start in range(0, len(chunks), batch_size):
             batch_chunks = chunks[start : start + batch_size]
@@ -96,7 +96,7 @@ class QdrantVectorStore:
         """Query top-k similar chunks with optional metadata filters."""
         if not self.client.collection_exists(self.collection_name):
             raise RuntimeError(
-                f"Collection '{self.collection_name}' chưa tồn tại. Hãy chạy `python ingest.py` trước."
+                f"Collection '{self.collection_name}' does not exist. Run `python ingest.py` first."
             )
 
         conditions: list[FieldCondition] = []

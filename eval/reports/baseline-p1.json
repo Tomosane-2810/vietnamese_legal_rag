@@ -1,0 +1,3016 @@
+{
+  "tag": "baseline-p1",
+  "dataset": "eval/golden_dataset.jsonl",
+  "top_k": 5,
+  "retrieval_only": false,
+  "generator": "ollama/qwen2.5:7b",
+  "judge": "gemini/gemini-3.5-flash-lite",
+  "summary": {
+    "total_samples": 60,
+    "answerable_samples": 54,
+    "unanswerable_samples": 6,
+    "recall@1": 0.6111111111111112,
+    "recall@3": 0.9166666666666666,
+    "recall@5": 0.9629629629629629,
+    "mrr@5": 0.792283950617284,
+    "ndcg@5": 0.8340168555235964,
+    "retrieval_p50_ms": 159.015,
+    "retrieval_p95_ms": 592.8539999999999,
+    "e2e_p50_ms": 12151.81,
+    "e2e_p95_ms": 30761.81449999996,
+    "citation_in_context_rate": 0.9259259259259259,
+    "unanswerable_refusal_rate": 1.0,
+    "faithfulness": 0.9576923076923076,
+    "answer_relevancy": 0.9698076923076923,
+    "context_precision": 0.8730769230769231
+  },
+  "by_category": {
+    "multi_clause": {
+      "total_samples": 8,
+      "answerable_samples": 8,
+      "unanswerable_samples": 0,
+      "recall@1": 0.375,
+      "recall@3": 0.8125,
+      "recall@5": 0.875,
+      "mrr@5": 0.7916666666666666,
+      "ndcg@5": 0.8012604121564619,
+      "retrieval_p50_ms": 140.305,
+      "retrieval_p95_ms": 284.4614999999999,
+      "e2e_p50_ms": 21986.045,
+      "e2e_p95_ms": 30057.846999999998,
+      "citation_in_context_rate": 0.875,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9285714285714286,
+      "context_precision": 0.85
+    },
+    "factoid": {
+      "total_samples": 31,
+      "answerable_samples": 31,
+      "unanswerable_samples": 0,
+      "recall@1": 0.6451612903225806,
+      "recall@3": 0.9354838709677419,
+      "recall@5": 1.0,
+      "mrr@5": 0.7887096774193548,
+      "ndcg@5": 0.8420357382818284,
+      "retrieval_p50_ms": 400.73,
+      "retrieval_p95_ms": 550.925,
+      "e2e_p50_ms": 11824.82,
+      "e2e_p95_ms": 45956.79,
+      "citation_in_context_rate": 0.9354838709677419,
+      "faithfulness": 0.9354838709677419,
+      "answer_relevancy": 0.9735483870967742,
+      "context_precision": 0.8435483870967742
+    },
+    "paraphrase": {
+      "total_samples": 15,
+      "answerable_samples": 15,
+      "unanswerable_samples": 0,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.9333333333333333,
+      "recall@5": 0.9333333333333333,
+      "mrr@5": 0.8,
+      "ndcg@5": 0.8349146009523888,
+      "retrieval_p50_ms": 133.61,
+      "retrieval_p95_ms": 243.34599999999972,
+      "e2e_p50_ms": 11812.88,
+      "e2e_p95_ms": 19383.733999999993,
+      "citation_in_context_rate": 0.9333333333333333,
+      "faithfulness": 0.9857142857142858,
+      "answer_relevancy": 0.9821428571428571,
+      "context_precision": 0.9500000000000001
+    },
+    "unanswerable": {
+      "total_samples": 6,
+      "answerable_samples": 0,
+      "unanswerable_samples": 6,
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "mrr@5": null,
+      "ndcg@5": null,
+      "retrieval_p50_ms": 558.3,
+      "retrieval_p95_ms": 1384.9325,
+      "e2e_p50_ms": 9572.48,
+      "e2e_p95_ms": 12134.2075,
+      "unanswerable_refusal_rate": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": "q001",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Doanh nghiệp đang trong quá trình giải thể hoặc có tình trạng pháp lý không còn hoạt động kinh doanh tại địa chỉ đã đăng ký thì không được đăng ký thay đổi nội dung đăng ký doanh nghiệp, tuy nhiên được tiếp tục đăng ký trong những trường hợp nào?",
+      "retrieval_ms": 359.05,
+      "retrieved": [
+        {
+          "chunk_id": "5f925f13-3a49-56af-97cc-28ad5067a4ab",
+          "citation": "[01/2021/NĐ-CP, Điều 65. Các trường hợp không được đăng ký, thông báo thay đổi nội dung đăng ký doanh nghiệp, Khoản 2]",
+          "score": 0.7818
+        },
+        {
+          "chunk_id": "eecc5c97-ef7a-585a-a63c-c4f98b254369",
+          "citation": "[01/2021/NĐ-CP, Điều 65. Các trường hợp không được đăng ký, thông báo thay đổi nội dung đăng ký doanh nghiệp, Khoản 1]",
+          "score": 0.7516
+        },
+        {
+          "chunk_id": "d857845d-fcd9-5a1a-8106-fbaf2b11128b",
+          "citation": "[168/2025/NĐ-CP, Điều 65. Đăng ký giải thể doanh nghiệp trong trường hợp bị thu hồi Giấy chứng nhận đăng ký doanh nghiệp hoặc theo quyết định của Tòa án, Khoản 1]",
+          "score": 0.7424
+        },
+        {
+          "chunk_id": "2789013a-3de0-5ecd-ad2b-807b8032c55f",
+          "citation": "[168/2025/NĐ-CP, Điều 64. Đăng ký giải thể doanh nghiệp đối với trường hợp quy định tại các điểm a, b và c khoản 1 Điều 207 Luật Doanh nghiệp năm 2020 được sửa đổi, bổ sung năm 2025, Khoản 2]",
+          "score": 0.7198
+        },
+        {
+          "chunk_id": "bf4117ad-ee49-55f0-9efd-7cc65690352e",
+          "citation": "[168/2025/NĐ-CP, Điều 64. Đăng ký giải thể doanh nghiệp đối với trường hợp quy định tại các điểm a, b và c khoản 1 Điều 207 Luật Doanh nghiệp năm 2020 được sửa đổi, bổ sung năm 2025, Khoản 4]",
+          "score": 0.7126
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 28039.18,
+      "answer": "Doanh nghiệp đang trong quá trình giải thể hoặc có tình trạng pháp lý không còn hoạt động kinh doanh tại địa chỉ đã đăng ký thì không được đăng ký thay đổi nội dung đăng ký doanh nghiệp, ngoại trừ những trường hợp sau:\n\n1. **Đã có biện pháp khắc phục những vi phạm theo yêu cầu trong Thông báo về việc vi phạm của doanh nghiệp thuộc trường hợp thu hồi Giấy chứng nhận đăng ký doanh nghiệp và được Phòng Đăng ký kinh doanh chấp nhận** [01/2021/NĐ-CP, Điều 65, Khoản 2, a)].\n\n2. **Phải đăng ký thay đổi một số nội dung đăng ký doanh nghiệp để phục vụ quá trình giải thể và hoàn tất bộ hồ sơ giải thể theo quy định. Trong trường hợp này, hồ sơ đăng ký thay đổi phải kèm theo văn bản giải trình của doanh nghiệp về lý do đăng ký thay đổi** [01/2021/NĐ-CP, Điều 65, Khoản 2, b)].\n\n3. **Có ý kiến chấp thuận bằng văn bản của các tổ chức, cá nhân gửi yêu cầu quy định tại điểm c khoản 1 Điều này về việc cho phép tiếp tục đăng ký thay đổi nội dung đăng ký doanh nghiệp** [01/2021/NĐ-CP, Điều 65, Khoản 2, c)].\n\n4. **Doanh nghiệp đã được chuyển tình trạng pháp lý từ “Không còn hoạt động kinh doanh tại địa chỉ đã đăng ký” sang “Đang hoạt động”** [01/2021/NĐ-CP, Điều 65, Khoản 2, d)].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response accurately and comprehensively answers the question with fully supported context and correct legal references."
+      }
+    },
+    {
+      "id": "q002",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Người lao động tại doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ khi giải thể sẽ được hưởng những chế độ gì nếu đủ điều kiện hưởng chế độ hưu trí hoặc khi chấm dứt hợp đồng lao động?",
+      "retrieval_ms": 139.53,
+      "retrieved": [
+        {
+          "chunk_id": "1bda7b8f-8e4d-5230-a676-283972927c83",
+          "citation": "[57/2026/NĐ-CP, Điều 75. Chính sách đối với người lao động và người giữ chức danh lãnh đạo quản lý, Khoản 2]",
+          "score": 0.773
+        },
+        {
+          "chunk_id": "07a03616-5f3e-5c18-8042-7ae335a860f9",
+          "citation": "[57/2026/NĐ-CP, Điều 66. Chính sách đối với người lao động và người giữ chức danh lãnh đạo quản lý, Khoản 3]",
+          "score": 0.7553
+        },
+        {
+          "chunk_id": "4494dfb9-031c-56e5-8c8d-9c7d8e8267a4",
+          "citation": "[57/2026/NĐ-CP, Điều 53. Chính sách đối với người lao động và người giữ chức danh lãnh đạo quản lý, Khoản 2]",
+          "score": 0.7514
+        },
+        {
+          "chunk_id": "a72b8f22-8a1f-5974-b5cc-74277f4dc6c0",
+          "citation": "[57/2026/NĐ-CP, Điều 75. Chính sách đối với người lao động và người giữ chức danh lãnh đạo quản lý, Khoản 1]",
+          "score": 0.7474
+        },
+        {
+          "chunk_id": "263cffef-9d0b-51af-9d24-bc06bae8294e",
+          "citation": "[23/2022/NĐ-CP, Điều 20. Chính sách đối với người lao động và người giữ chức danh lãnh đạo quản lý, Khoản 2]",
+          "score": 0.7457
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "e2e_ms": 24239.56,
+      "answer": "Người lao động tại doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ khi giải thể sẽ được hưởng các chế độ sau:\n\n1. Nếu đủ điều kiện hưởng chế độ hưu trí, người lao động sẽ được thực hiện theo quy định của pháp luật về bảo hiểm xã hội và các quyền lợi khác theo quy định của pháp luật về lao động. [57/2026/NĐ-CP, Điều 75, Khoản 1]\n\n2. Nếu chấm dứt hợp đồng lao động, người lao động sẽ được hưởng chế độ trợ cấp mất việc làm, thôi việc theo quy định của pháp luật về lao động hoặc chính sách đối với người lao động dôi dư khi sắp xếp lại doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ. [57/2026/NĐ-CP, Điều 75, Khoản 2]\n\n3. Người lao động cũng có thể được hưởng chế độ trợ cấp mất việc làm, thôi việc theo quy định của pháp luật về lao động hoặc chính sách đối với người lao động dôi dư khi hợp nhất, sáp nhập, chia, tách doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ. [57/2026/NĐ-CP, Điều 66, Khoản 3; 57/2026/NĐ-CP, Điều 53, Khoản 2; 23/2022/NĐ-CP, Điều 20, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.8,
+        "reason": "The system provides an accurate and complete answer based on the retrieved contexts, though it includes a minor extra point from another context."
+      }
+    },
+    {
+      "id": "q003",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Những loại thu nhập nào từ hoạt động nông, lâm, ngư, diêm nghiệp của doanh nghiệp và hợp tác xã được miễn thuế thu nhập doanh nghiệp theo địa bàn ưu đãi?",
+      "retrieval_ms": 134.67,
+      "retrieved": [
+        {
+          "chunk_id": "dfc20d2b-92c1-5289-9a5d-7d604dbf090a",
+          "citation": "[67/2025/QH15, Điều 4. Thu nhập được miễn thuế, Khoản 2]",
+          "score": 0.7573
+        },
+        {
+          "chunk_id": "da9b1396-2f14-50eb-9bb3-de7d67f9f110",
+          "citation": "[67/2025/QH15, Điều 12. Nguyên tắc, đối tượng áp dụng ưu đãi thuế thu nhập doanh nghiệp, Khoản 2]",
+          "score": 0.7121
+        },
+        {
+          "chunk_id": "4e31d589-2869-5b25-815e-4d8bd420c294",
+          "citation": "[67/2025/QH15, Điều 4. Thu nhập được miễn thuế, Khoản 1]",
+          "score": 0.7103
+        },
+        {
+          "chunk_id": "25073413-ce5e-5bdb-87ac-90d0acae9e7a",
+          "citation": "[67/2025/QH15, Điều 12. Nguyên tắc, đối tượng áp dụng ưu đãi thuế thu nhập doanh nghiệp, Khoản 2]",
+          "score": 0.7056
+        },
+        {
+          "chunk_id": "a3a260a1-17ef-5a15-a7c4-0e61054c202a",
+          "citation": "[67/2025/QH15, Điều 4. Thu nhập được miễn thuế, Khoản 5]",
+          "score": 0.6582
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "e2e_ms": 11731.27,
+      "answer": "Theo quy định tại Điều 4, Khoản 2 của Luật Thuế thu nhập doanh nghiệp 2025 (67/2025/QH15):\n\n- Thu nhập của hợp tác xã, liên hiệp hợp tác xã hoạt động trong lĩnh vực nông nghiệp, lâm nghiệp, ngư nghiệp, diêm nghiệp ở địa bàn có điều kiện kinh tế - xã hội khó khăn hoặc ở địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn.\n\nTrích dẫn: [67/2025/QH15, Điều 4, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5,
+        "context_precision": 0.5,
+        "reason": "The system answer is truthful based on the context but misses part of the required information regarding enterprises in specially difficult areas."
+      }
+    },
+    {
+      "id": "q004",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Chi phí của Quỹ hợp tác xã được định nghĩa như thế nào và bao gồm những khoản chi nào?",
+      "retrieval_ms": 128.91,
+      "retrieved": [
+        {
+          "chunk_id": "a24bda2d-6658-5df6-9d54-ddb11088b9b6",
+          "citation": "[45/2021/NĐ-CP, Điều 42. Chi phí của Quỹ hợp tác xã, Khoản 1]",
+          "score": 0.7713
+        },
+        {
+          "chunk_id": "a2be33f0-35b0-5513-8d1b-6ef334a21dc7",
+          "citation": "[52/2022/TT-BTC, Điều 8. Chi phí]",
+          "score": 0.7701
+        },
+        {
+          "chunk_id": "bd99500a-590a-5352-968a-b4c323c61ade",
+          "citation": "[45/2021/NĐ-CP, Điều 42. Chi phí của Quỹ hợp tác xã, Khoản 2]",
+          "score": 0.7693
+        },
+        {
+          "chunk_id": "9739732e-730e-521d-882f-67d5bf49262d",
+          "citation": "[52/2022/TT-BTC, Điều 8. Chi phí, Khoản 3]",
+          "score": 0.7464
+        },
+        {
+          "chunk_id": "d8d45e3a-e3a1-51b4-8776-209645401e59",
+          "citation": "[52/2022/TT-BTC, Điều 8. Chi phí, Khoản 3]",
+          "score": 0.745
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9197207891481876
+      },
+      "e2e_ms": 30105.44,
+      "answer": "Chi phí của Quỹ hợp tác xã được định nghĩa và bao gồm các khoản chi cụ thể như sau:\n\n1. Chi phí Quỹ hợp tác xã là các khoản chi phí thực tế phát sinh liên quan đến hoạt động Quỹ; tuân thủ nguyên tắc phù hợp giữa thu nhập và chi phí; có đủ hóa đơn, chứng từ hợp lệ theo quy định của pháp luật. [45/2021/NĐ-CP, Điều 42, Khoản 1]\n\n2. Chi phí của Quỹ hợp tác xã bao gồm:\n   - Chi phí lãi và các chi phí tương tự;\n   - Chi phí hoạt động dịch vụ;\n   - Chi hoạt động khác;\n   - Chi nộp thuế và các khoản phí, lệ phí;\n   - Chi cho cán bộ, nhân viên Quỹ hợp tác xã;\n   - Chi cho hoạt động quản lý và công vụ;\n   - Chi về tài sản;\n   - Chi trích lập dự phòng rủi ro cho vay;\n   - Chi tham gia các hoạt động do Liên minh hợp tác xã các cấp tổ chức liên quan đến hoạt động của Quỹ hợp tác xã;\n   - Các khoản chi phí khác. [45/2021/NĐ-CP, Điều 42, Khoản 2]\n\n3. Chi phí quản lý bao gồm:\n   - Chi về tài sản: Chi khấu hao tài sản cố định; chi thuê tài sản cố định; chi bảo trì, bảo dưỡng, sửa chữa và vận hành tài sản; chi mua sắm công cụ, dụng cụ; chi bảo hiểm tài sản, chi kiểm định phương tiện theo quy định; chi nhượng bán, thanh lý tài sản không bao gồm giá trị còn lại của tài sản cố định thanh lý, nhượng bán (nếu có);\n   - Chi cho người quản lý, người lao động: Chi tiền lương, tiền công; các khoản đóng góp theo lương gồm bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp, bảo hiểm tai nạn bệnh nghề nghiệp, kinh phí công đoàn; chi ăn ca; chi trang phục giao dịch; chi cho lao động nữ, chi làm thêm giờ, khám sức khỏe định kỳ và các khoản chi khác. [52/2022/TT-BTC, Điều 8, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is highly accurate, comprehensively addresses the question based on the contexts, and utilizes well-ranked relevant retrieved passages."
+      }
+    },
+    {
+      "id": "q005",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Khi Điều lệ công ty quản lý quỹ không có quy định khác, nghị quyết hoặc quyết định của Hội đồng thành viên có hiệu lực từ thời điểm nào và trường hợp nào vẫn hợp pháp dù sai trình tự, thủ tục?",
+      "retrieval_ms": 120.77,
+      "retrieved": [
+        {
+          "chunk_id": "e04474c2-209e-530b-be1d-f5a44000ee67",
+          "citation": "[99/2020/TT-BTC, Điều 51. Hiệu lực nghị quyết, quyết định của Hội đồng thành viên, Khoản 2]",
+          "score": 0.7512
+        },
+        {
+          "chunk_id": "f2808cdd-66e2-56ef-a8e0-3f8fbd3768e6",
+          "citation": "[99/2020/TT-BTC, Điều 51. Hiệu lực nghị quyết, quyết định của Hội đồng thành viên, Khoản 1]",
+          "score": 0.7484
+        },
+        {
+          "chunk_id": "173afc28-5acb-5255-9196-2dd9a7e83d9c",
+          "citation": "[99/2020/TT-BTC, Điều 31. Hiệu lực thi hành, Khoản 3]",
+          "score": 0.7042
+        },
+        {
+          "chunk_id": "e5402051-45bc-5c0c-85c0-f03313cf6524",
+          "citation": "[99/2020/TT-BTC, Điều 106. Hiệu lực của Điều lệ]",
+          "score": 0.7025
+        },
+        {
+          "chunk_id": "7a8e78b8-bb95-545a-b6be-f88c759b3d21",
+          "citation": "[99/2020/TT-BTC, Điều 51. Hiệu lực nghị quyết, quyết định của Hội đồng thành viên, Khoản 3]",
+          "score": 0.695
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 12970.85,
+      "answer": "Khi Điều lệ công ty quản lý quỹ không có quy định khác, nghị quyết hoặc quyết định của Hội đồng thành viên có hiệu lực từ ngày được thông qua hoặc từ ngày có hiệu lực được ghi tại nghị quyết, quyết định đó. [99/2020/TT-BTC, Điều 51, Khoản 1]\n\nNgoài ra, nghị quyết, quyết định của Hội đồng thành viên được thông qua bằng 100% tổng số vốn điều lệ là hợp pháp và có hiệu lực ngay cả trong trường hợp trình tự và thủ tục thông qua nghị quyết, quyết định đó không được thực hiện đúng quy định. [99/2020/TT-BTC, Điều 51, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.85,
+        "reason": "The system provided an accurate and faithful answer based on the contexts, though the top two retrieved context ranks were slightly swapped."
+      }
+    },
+    {
+      "id": "q006",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Người có quyền, nghĩa vụ tham gia Hội nghị chủ nợ và Viện kiểm sát có quyền thực hiện việc gì khi không đồng ý với nghị quyết của Hội nghị chủ nợ, và Chánh án Tòa án phải giải quyết trong thời hạn bao lâu kể từ ngày nhận được văn bản đề nghị, kiến nghị?",
+      "retrieval_ms": 143.56,
+      "retrieved": [
+        {
+          "chunk_id": "b9930bd3-2b06-5667-b23b-2cae8a9f77e1",
+          "citation": "[142/2025/QH15, Điều 33. Hội nghị chủ nợ, Khoản 8]",
+          "score": 0.802
+        },
+        {
+          "chunk_id": "5e537533-b97e-5d55-8186-5c5fc57ad7f5",
+          "citation": "[142/2025/QH15, Điều 61. Hội nghị chủ nợ, Khoản 8]",
+          "score": 0.7935
+        },
+        {
+          "chunk_id": "eb04a6b1-2526-5ff3-bcef-a9f8158ceafc",
+          "citation": "[142/2025/QH15, Điều 62. Đề nghị, kiến nghị xem xét lại và giải quyết đề nghị, kiến nghị xem xét lại nghị quyết của Hội nghị chủ nợ, Khoản 1]",
+          "score": 0.7737
+        },
+        {
+          "chunk_id": "7014a333-74a0-5226-89b7-4d581ecd4991",
+          "citation": "[142/2025/QH15, Điều 62. Đề nghị, kiến nghị xem xét lại và giải quyết đề nghị, kiến nghị xem xét lại nghị quyết của Hội nghị chủ nợ, Khoản 2]",
+          "score": 0.7735
+        },
+        {
+          "chunk_id": "04f568bb-f127-5e2b-b9db-8ec3d8df5261",
+          "citation": "[142/2025/QH15, Điều 34. Xem xét, công nhận nghị quyết của Hội nghị chủ nợ, Khoản 3]",
+          "score": 0.7681
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "mrr@5": 0.3333333333333333,
+        "ndcg@5": 0.5706417189553201
+      },
+      "e2e_ms": 19033.41,
+      "answer": "Khi không đồng ý với nghị quyết của Hội nghị chủ nợ, người có quyền, nghĩa vụ tham gia Hội nghị chủ nợ và Viện kiểm sát có quyền thực hiện các hành động sau:\n\n1. Người có quyền, nghĩa vụ tham gia Hội nghị chủ nợ:\n   - Gửi đơn đề nghị với Chánh án Tòa án đang giải quyết thủ tục phá sản [142/2025/QH15, Điều 62, Khoản 1].\n\n2. Viện kiểm sát:\n   - Kiến nghị với Chánh án Tòa án đang giải quyết thủ tục phá sản xem xét lại nghị quyết của Hội nghị chủ nợ [142/2025/QH15, Điều 62, Khoản 1].\n\nChánh án Tòa án phải giải quyết trong thời hạn 10 ngày kể từ ngày nhận được văn bản đề nghị, kiến nghị [142/2025/QH15, Điều 62, Khoản 2].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.8,
+        "reason": "The system response is accurate and directly answers the question using the retrieved contexts."
+      }
+    },
+    {
+      "id": "q007",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Theo Nghị quyết 37/2025/NQ-HĐND của tỉnh Tuyên Quang, các dự án nào thuộc đối tượng hỗ trợ và phải đáp ứng những tiêu chí nào để được hỗ trợ sản xuất sản phẩm, cung cấp dịch vụ công nghệ số?",
+      "retrieval_ms": 145.94,
+      "retrieved": [
+        {
+          "chunk_id": "191a33f0-95cf-5862-9c98-67045133fdda",
+          "citation": "[37/2025/NQ-HĐND, Điều 5. Hỗ trợ dự án sản xuất sản phẩm, cung cấp dịch vụ công nghệ số, Khoản 1]",
+          "score": 0.8643
+        },
+        {
+          "chunk_id": "ae177aee-650e-5c5f-b4f9-f4f4ff4d09c3",
+          "citation": "[37/2025/NQ-HĐND, Điều 5. Hỗ trợ dự án sản xuất sản phẩm, cung cấp dịch vụ công nghệ số, Khoản 2]",
+          "score": 0.8583
+        },
+        {
+          "chunk_id": "f6712549-6c65-5d45-900b-6661c4fad8bb",
+          "citation": "[37/2025/NQ-HĐND, Điều 5. Hỗ trợ dự án sản xuất sản phẩm, cung cấp dịch vụ công nghệ số, Khoản 3]",
+          "score": 0.8452
+        },
+        {
+          "chunk_id": "f21369c3-bfe8-5a98-8256-3812cd3ae7e0",
+          "citation": "[37/2025/NQ-HĐND, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.8436
+        },
+        {
+          "chunk_id": "25a88161-f009-5ac3-853b-584bf6b5da89",
+          "citation": "[37/2025/NQ-HĐND, Điều 10. Tổ chức thực hiện, Khoản 3]",
+          "score": 0.8418
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 29969.46,
+      "answer": "Theo Nghị quyết 37/2025/NQ-HĐND của tỉnh Tuyên Quang, các dự án thuộc đối tượng hỗ trợ và phải đáp ứng những tiêu chí sau:\n\n1. Đối tượng hỗ trợ:\n   - Dự án sản xuất sản phẩm công nghệ số trọng điểm [37/2025/NQ-HĐND, Điều 5, Khoản 1].\n   - Dự án nghiên cứu và phát triển, thiết kế, sản xuất, đóng gói, kiểm thử sản phẩm chip bán dẫn [37/2025/NQ-HĐND, Điều 5, Khoản 1].\n   - Dự án xây dựng trung tâm dữ liệu trí tuệ nhân tạo [37/2025/NQ-HĐND, Điều 5, Khoản 1].\n\n2. Tiêu chí hỗ trợ:\n   - Dự án có quy mô vốn đầu tư (không bao gồm tiền thuê đất) từ 50 tỷ đồng trở lên [37/2025/NQ-HĐND, Điều 5, Khoản 2].\n   - Dự án sử dụng công nghệ thuộc Danh mục nguyên liệu, vật liệu bán dẫn, thiết bị, máy móc, công cụ cho công nghiệp bán dẫn được khuyến khích đầu tư phát triển quy định tại Thông tư số 32/2025/TT-BKHCN [37/2025/NQ-HĐND, Điều 5, Khoản 2].\n   - Dự án tạo ra sản phẩm công nghệ số có giá trị gia tăng cao, có tiềm năng xuất khẩu hoặc thay thế hàng nhập khẩu [37/2025/NQ-HĐND, Điều 5, Khoản 2].\n\n3. Điều kiện hỗ trợ:\n   - Dự án được cấp Quyết định chủ trương đầu tư hoặc Giấy chứng nhận đăng ký đầu tư (đối với dự án không thuộc diện quyết định chủ trương đầu tư) theo quy định của pháp luật về đầu tư [37/2025/NQ-HĐND, Điều 5, Khoản 3].\n   - Dự án phù hợp với các quy hoạch của tỉnh đã được cấp có thẩm quyền phê duyệt [37/2025/NQ-HĐND, Điều 5, Khoản 3].\n   - Nhà đầu tư hoàn thành nghĩa vụ tài chính về đất đai (nếu có) và không vi phạm pháp luật trong quá trình triển khai dự án [37/2025/NQ-HĐND, Điều 5, Khoản 3].\n   - Dự án chưa được hỗ trợ từ chính sách khác của tỉnh với cùng nội dung hỗ trợ [37/2025/NQ-HĐND, Điều 5, Khoản 3].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful to the context, completely answers the question, and the top contexts are highly relevant."
+      }
+    },
+    {
+      "id": "q008",
+      "category": "multi_clause",
+      "answerable": true,
+      "question": "Trường hợp luật khác ban hành sau khi Luật Kinh doanh bảo hiểm 2022 có hiệu lực mà có quy định khác về hợp đồng bảo hiểm thì phải đáp ứng yêu cầu gì, và khi nào các bên được thỏa thuận áp dụng tập quán quốc tế?",
+      "retrieval_ms": 141.08,
+      "retrieved": [
+        {
+          "chunk_id": "938d21ab-91d0-58b1-8cce-904026984bcf",
+          "citation": "[08/2022/QH15, Điều 3. Áp dụng Luật Kinh doanh bảo hiểm, luật khác có liên quan và tập quán quốc tế, Khoản 1]",
+          "score": 0.8255
+        },
+        {
+          "chunk_id": "ef26a90a-6783-53ae-9351-1fde87a9046c",
+          "citation": "[08/2022/QH15, Điều 3. Áp dụng Luật Kinh doanh bảo hiểm, luật khác có liên quan và tập quán quốc tế, Khoản 2]",
+          "score": 0.7717
+        },
+        {
+          "chunk_id": "1284ff6d-8a86-50e1-b09d-7ac599892c48",
+          "citation": "[08/2022/QH15, Điều 157. Điều khoản chuyển tiếp, Khoản 1]",
+          "score": 0.723
+        },
+        {
+          "chunk_id": "2f297da0-7feb-5123-9c70-8a5ec6bf9f29",
+          "citation": "[08/2022/QH15, Điều 15. Hợp đồng bảo hiểm, Khoản 2]",
+          "score": 0.6906
+        },
+        {
+          "chunk_id": "ee9d0456-f222-52d7-8c53-a18c72e87431",
+          "citation": "[08/2022/QH15, Điều 73. Điều kiện trước khi chính thức hoạt động, Khoản 2]",
+          "score": 0.6809
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 19732.53,
+      "answer": "Theo quy định tại Điều 3 của Luật Kinh doanh bảo hiểm 2022 (08/2022/QH15):\n\n1. Trường hợp luật khác ban hành sau khi Luật Kinh doanh bảo hiểm 2022 có hiệu lực và có quy định khác về hợp đồng bảo hiểm, thành lập, tổ chức hoạt động, hoạt động nghiệp vụ, tài chính, hạch toán kế toán và báo cáo tài chính, khả năng thanh toán và biện pháp can thiệp đối với doanh nghiệp bảo hiểm, doanh nghiệp tái bảo hiểm, chi nhánh nước ngoài tại Việt Nam, tổ chức tương hỗ cung cấp bảo hiểm vi mô, doanh nghiệp môi giới bảo hiểm thì phải xác định cụ thể nội dung thực hiện hoặc không thực hiện theo quy định của Luật Kinh doanh bảo hiểm 2022 [64/2026/NĐ-CP, Điều 3, Khoản 1].\n\n2. Các bên tham gia hợp đồng bảo hiểm, tái bảo hiểm, môi giới bảo hiểm có thể thỏa thuận áp dụng tập quán quốc tế trong trường hợp có ít nhất một trong các bên tham gia là tổ chức, cá nhân nước ngoài hoặc các bên tham gia là tổ chức Việt Nam, công dân Việt Nam nhưng đối tượng bảo hiểm hoặc việc thực hiện hợp đồng ở nước ngoài. Nếu hậu quả của việc áp dụng tập quán quốc tế trái với các nguyên tắc cơ bản của pháp luật Việt Nam thì pháp luật Việt Nam được áp dụng [64/2026/NĐ-CP, Điều 3, Khoản 2].",
+      "citation_in_context": 0.0,
+      "judge": {
+        "error": "Extra data: line 1 column 311 (char 310)"
+      }
+    },
+    {
+      "id": "q009",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Quỹ tiền lương, thù lao, tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên được theo dõi và thực hiện chi trả như thế nào?",
+      "retrieval_ms": 126.85,
+      "retrieved": [
+        {
+          "chunk_id": "795b9fd4-ef95-5016-928c-767068fbe2ed",
+          "citation": "[105/2021/TT-BTC, Điều 5. Quản lý quỹ tiền lương, thù lao, tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên, Khoản 1]",
+          "score": 0.8001
+        },
+        {
+          "chunk_id": "fda63703-c7fb-5812-bb06-733b70d1dba1",
+          "citation": "[105/2021/TT-BTC, Điều 5. Quản lý quỹ tiền lương, thù lao, tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên, Khoản 1]",
+          "score": 0.7837
+        },
+        {
+          "chunk_id": "0dd98edf-9938-5f20-8a55-90fa7bf3667a",
+          "citation": "[105/2021/TT-BTC, Điều 3. Trích lập quỹ tiền lương, thù lao của Trưởng ban kiểm soát và Kiểm soát viên, Khoản 2]",
+          "score": 0.7668
+        },
+        {
+          "chunk_id": "c868bdbc-6d83-5b5d-8d65-a52718375c2d",
+          "citation": "[105/2021/TT-BTC, Điều 4. Trích lập quỹ tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên, Khoản 1]",
+          "score": 0.7643
+        },
+        {
+          "chunk_id": "04585348-11fd-5f99-aad3-c64c893522f0",
+          "citation": "[105/2021/TT-BTC, Điều 4. Trích lập quỹ tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên, Khoản 3]",
+          "score": 0.7615
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 48680.65,
+      "answer": "Quỹ tiền lương, thù lao, tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên được theo dõi tại tài khoản riêng ở kho bạc nhà nước do đơn vị có chức năng quản lý tài chính kế toán thuộc các Bộ, cơ quan ngang Bộ, cơ quan thuộc Chính phủ, Sở Tài chính thuộc Ủy ban nhân dân các tỉnh, thành phố trực thuộc trung ương làm chủ tài khoản. Người đứng tên chủ tài khoản là thủ trưởng đơn vị hoặc người được ủy quyền theo quy định, đồng thời cử cán bộ phụ trách kế toán để theo dõi tài khoản quỹ [105/2021/TT-BTC, Điều 5, Khoản 1].\n\nChi trả tiền lương, thù lao, tiền thưởng cho Trưởng ban kiểm soát và Kiểm soát viên được thực hiện từ tài khoản này. Các khoản chi khác cho Trưởng ban kiểm soát và Kiểm soát viên (ngoài tiền lương, thù lao, tiền thưởng) thực hiện theo quy định tại khoản 2, 3 Điều 8 Nghị định số 47/2021/NĐ-CP ngày 1/4/2021 của Chính phủ quy định chi tiết một số điều của Luật doanh nghiệp, không chi trả từ tài khoản này [105/2021/TT-BTC, Điều 5, Khoản 1].\n\nSau khi thực hiện chuyển số tiền lương, thù lao của Trưởng ban kiểm soát và Kiểm soát viên về quỹ tiền lương, thù lao của Trưởng ban kiểm soát và Kiểm soát viên do cơ quan đại diện chủ sở hữu quản lý, Công ty TNHH MTV có văn bản gửi cơ quan đại diện chủ sở hữu báo cáo về việc chuyển tiền lương, thù lao tiền thưởng của kiểm soát viên kèm theo bản sao (sao y bản chính) các chứng từ liên quan để cơ quan đại diện chủ sở hữu kịp thời theo dõi, chi trả. Trước ngày 20 hàng tháng, cơ quan đại diện chủ sở hữu thực hiện chi trả tiền lương, thù lao cho Trưởng ban kiểm soát, Kiểm soát viên vào tài khoản cá nhân của Trưởng ban kiểm soát, Kiểm soát viên (80% của số tiền lương, thù lao theo kế hoạch năm chia 12 tháng; Đối với Tập đoàn Bưu chính Viễn thông Việt Nam và Tổng công ty Quản lý bay Việt Nam là 85% của số tiền lương, thù lao theo kế hoạch năm chia 12 tháng) [105/2021/TT-BTC, Điều 3, Khoản 2].\n\nQuỹ tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên bao gồm tiền thưởng hàng năm và thưởng khi kết thúc nhiệm kỳ. Thời gian thực hiện trích lập và mức trích lập quỹ tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên thực hiện theo quy định của Chính phủ về đầu tư vốn nhà nước vào doanh nghiệp và quản lý, sử dụng vốn, tài sản tại doanh nghiệp. Phần còn lại của quỹ tiền thưởng hàng năm được lập thành quỹ tiền thưởng nhiệm kỳ. Sau khi Trưởng ban kiểm soát và Kiểm soát viên kết thúc nhiệm kỳ, công ty TNHH MTV chuyển phần tiền thưởng còn lại về quỹ tiền lương, thù lao, tiền thưởng của Trưởng ban kiểm soát và Kiểm soát viên tại cơ quan đại diện chủ sở hữu. Căn cứ mức độ hoàn thành nhiệm vụ cả nhiệm kỳ, cơ quan đại diện chủ sở hữu chi trả phần còn lại cho Trưởng ban kiểm soát và Kiểm soát viên theo quy định tại Điều 17 Thông tư số 27/2016/TT-BLĐTBXH ngày 01/9/2016 của Bộ Lao động-Thương binh và Xã hội hướng dẫn thực hiện chế độ tiền lương, thù lao, tiền thưởng đối với người quản lý công ty TNHH MTV do nhà nước nắm giữ 100% vốn điều lệ hoặc văn bản sửa đổi, bổ sung, thay thế (nếu có) [105/2021/TT-BTC, Điều 4, Khoản 1 và Khoản 3].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response accurately and comprehensively answers the question based on the provided contexts."
+      }
+    },
+    {
+      "id": "q010",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Khi muốn định giá tài sản chung không chia lúc hợp tác xã đang hoạt động hoặc giải thể thì cần thông qua ai và cơ quan nào thực hiện?",
+      "retrieval_ms": 125.88,
+      "retrieved": [
+        {
+          "chunk_id": "3850d41a-deac-5426-92f7-7cf8854ee745",
+          "citation": "[113/2024/NĐ-CP, Điều 21. Xử lý tài sản khi hợp tác xã, liên hiệp hợp tác xã giải thể, phá sản, Khoản 8]",
+          "score": 0.7311
+        },
+        {
+          "chunk_id": "7b78736a-0192-59a8-8526-2d54ede8047b",
+          "citation": "[17/2023/QH15, Điều 77. Định giá tài sản góp vốn, tài sản chung không chia, Khoản 3]",
+          "score": 0.7269
+        },
+        {
+          "chunk_id": "60a4f815-e060-54ba-8393-9b1807f663ee",
+          "citation": "[113/2024/NĐ-CP, Điều 21. Xử lý tài sản khi hợp tác xã, liên hiệp hợp tác xã giải thể, phá sản, Khoản 9]",
+          "score": 0.7029
+        },
+        {
+          "chunk_id": "c059629c-7e2d-5578-860e-bd60ddbdbd70",
+          "citation": "[17/2023/QH15, Điều 77. Định giá tài sản góp vốn, tài sản chung không chia, Khoản 2]",
+          "score": 0.7017
+        },
+        {
+          "chunk_id": "07c1e24f-c7c1-5c0a-a634-af8c2c653adf",
+          "citation": "[113/2024/NĐ-CP, Điều 21. Xử lý tài sản khi hợp tác xã, liên hiệp hợp tác xã giải thể, phá sản, Khoản 9]",
+          "score": 0.6994
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 9172.31,
+      "answer": "Khi muốn định giá tài sản chung không chia lúc hợp tác xã đang hoạt động hoặc giải thể, cần thông qua Đại hội thành viên hoặc Hội đồng quản trị của hợp tác xã. Cơ quan thực hiện định giá là một tổ chức thẩm định giá. [17/2023/QH15, Điều 77, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, faithful, and well-supported response based on the retrieved contexts."
+      }
+    },
+    {
+      "id": "q011",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Khi vốn điều lệ giảm mà có thành viên lỡ góp vốn vượt quá mức tối đa cho phép thì hợp tác xã phải xử lý như thế nào?",
+      "retrieval_ms": 122.37,
+      "retrieved": [
+        {
+          "chunk_id": "e958e882-2a45-523d-bba2-95c45098b479",
+          "citation": "[17/2023/QH15, Điều 78. Tăng, giảm vốn điều lệ của hợp tác xã, liên hiệp hợp tác xã, Khoản 4]",
+          "score": 0.778
+        },
+        {
+          "chunk_id": "4b27ed23-a8ab-533f-978e-6eab79296369",
+          "citation": "[17/2023/QH15, Điều 78. Tăng, giảm vốn điều lệ của hợp tác xã, liên hiệp hợp tác xã, Khoản 2]",
+          "score": 0.7165
+        },
+        {
+          "chunk_id": "6b228758-8715-5fa5-8e7a-d3b5cd7ccc70",
+          "citation": "[17/2023/QH15, Điều 74. Góp vốn điều lệ hợp tác xã, liên hiệp hợp tác xã, Khoản 6]",
+          "score": 0.709
+        },
+        {
+          "chunk_id": "6b4aa2be-2dd2-5797-9fe2-c7ddaf678a0c",
+          "citation": "[17/2023/QH15, Điều 78. Tăng, giảm vốn điều lệ của hợp tác xã, liên hiệp hợp tác xã, Khoản 3]",
+          "score": 0.7014
+        },
+        {
+          "chunk_id": "2eb89e47-503f-5c84-b946-fbeae2a411a2",
+          "citation": "[28/2024/TT-NHNN, Điều 7. Thay đổi mức vốn điều lệ, Khoản 2]",
+          "score": 0.6904
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 10348.38,
+      "answer": "Theo quy định tại Điều 78, Khoản 4 của Luật Hợp tác xã 2023 [17/2023/QH15, Điều 78, Khoản 4], khi vốn điều lệ giảm dẫn đến thành viên có phần vốn góp vượt quá vốn góp tối đa, hợp tác xã, liên hiệp hợp tác xã phải thực hiện một hoặc một số biện pháp sau:\n\na) Trả lại phần vốn vượt vốn góp tối đa cho thành viên;\n\nb) Huy động thêm vốn góp của thành viên khác;\n\nc) Kết nạp thành viên mới.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response accurately provides the exact legal measures based on the top-ranked context."
+      }
+    },
+    {
+      "id": "q012",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Thành viên Hội đồng thành viên của công ty TNHH hai thành viên trở lên phải tự chịu trách nhiệm cá nhân trong những trường hợp nào?",
+      "retrieval_ms": 133.02,
+      "retrieved": [
+        {
+          "chunk_id": "65c19084-b408-5cf0-bed0-e2cd473850a4",
+          "citation": "[59/2020/QH14, Điều 50. Nghĩa vụ của thành viên Hội đồng thành viên, Khoản 5]",
+          "score": 0.6993
+        },
+        {
+          "chunk_id": "ce7ce208-8aed-58fc-84e6-62c6e63bf92b",
+          "citation": "[59/2020/QH14, Điều 46. Công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 1]",
+          "score": 0.6948
+        },
+        {
+          "chunk_id": "89670c47-16e3-5544-a490-5a5f529cf658",
+          "citation": "[59/2020/QH14, Điều 71. Trách nhiệm của Chủ tịch Hội đồng thành viên, Giám đốc, Tổng giám đốc và người quản lý khác, người đại diện theo pháp luật, Kiểm soát viên, Khoản 1]",
+          "score": 0.688
+        },
+        {
+          "chunk_id": "3671cb74-e324-5146-8302-6bdd4c6c1102",
+          "citation": "[59/2020/QH14, Điều 49. Quyền của thành viên Hội đồng thành viên, Khoản 1]",
+          "score": 0.6849
+        },
+        {
+          "chunk_id": "5c644d1d-3784-50b9-a138-851700029f4c",
+          "citation": "[99/2020/TT-BTC, Điều 46. Triệu tập họp Hội đồng thành viên, Khoản 8]",
+          "score": 0.6759
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 14367.95,
+      "answer": "Thành viên Hội đồng thành viên của công ty TNHH hai thành viên trở lên phải tự chịu trách nhiệm cá nhân trong những trường hợp sau:\n\n1. Vi phạm pháp luật [59/2020/QH14, Điều 50, Khoản 5a].\n2. Tiến hành kinh doanh hoặc giao dịch khác không nhằm phục vụ lợi ích của công ty và gây thiệt hại cho người khác [59/2020/QH14, Điều 50, Khoản 5b].\n3. Thanh toán khoản nợ chưa đến hạn trước nguy cơ tài chính có thể xảy ra đối với công ty [59/2020/QH14, Điều 50, Khoản 5c].\n4. Không triệu tập họp Hội đồng thành viên khi Chủ tịch Hội đồng thành viên không thực hiện chức năng này [99/2020/TT-BTC, Điều 46, Khoản 8].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.8,
+        "reason": "The system answer includes correct facts from the context but introduces an irrelevant point in item 4 that is not supported by the main legal provisions for multi-member LLCs."
+      }
+    },
+    {
+      "id": "q013",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Nếu cơ quan hoặc cá nhân liên quan lờ đi không làm theo yêu cầu của Tòa án trong vụ việc phá sản mà không có lý do hợp lý thì sẽ bị xử lý thế nào?",
+      "retrieval_ms": 136.92,
+      "retrieved": [
+        {
+          "chunk_id": "54f98f2d-386f-57b4-9d5b-46c9a95a8375",
+          "citation": "[142/2025/QH15, Điều 15. Trách nhiệm, nghĩa vụ của cơ quan, tổ chức, cá nhân có liên quan đến vụ việc phục hồi, phá sản, Khoản 4]",
+          "score": 0.6934
+        },
+        {
+          "chunk_id": "b331ca69-77ea-5e18-ba6d-85ac1b253d1e",
+          "citation": "[142/2025/QH15, Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản, Khoản 5]",
+          "score": 0.6814
+        },
+        {
+          "chunk_id": "0a7bbd71-dacf-5c97-a35b-0bca526a3d80",
+          "citation": "[142/2025/QH15, Điều 83. Trách nhiệm do vi phạm pháp luật trong vụ việc phục hồi, phá sản]",
+          "score": 0.6593
+        },
+        {
+          "chunk_id": "e6da93f9-78e8-5fc7-8b61-0a274cd5999f",
+          "citation": "[64/2026/NĐ-CP, Điều 2. Trách nhiệm của cơ quan, tổ chức, cá nhân trong thi hành quyết định tuyên bố phá sản]",
+          "score": 0.6541
+        },
+        {
+          "chunk_id": "82072059-1d9e-543a-a2df-edb0248efcff",
+          "citation": "[142/2025/QH15, Điều 59. Xử lý việc tạm đình chỉ thi hành án dân sự, giải quyết vụ việc, tạm dừng giải quyết yêu cầu doanh nghiệp, hợp tác xã thực hiện nghĩa vụ về tài sản, Khoản 1]",
+          "score": 0.6524
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 11292.72,
+      "answer": "Nếu cơ quan hoặc cá nhân liên quan lờ đi không làm theo yêu cầu của Tòa án trong vụ việc phá sản mà không có lý do hợp lý, họ sẽ bị xử lý theo quy định của pháp luật. Cụ thể, theo [142/2025/QH15, Điều 15, Khoản 4], cơ quan, tổ chức, cá nhân không thực hiện yêu cầu của Tòa án mà không có lý do chính đáng thì tùy theo tính chất, mức độ vi phạm sẽ bị xử lý theo quy định của pháp luật.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response accurately answers the question based on the retrieved context and ground truth."
+      }
+    },
+    {
+      "id": "q014",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Khi giải quyết thủ tục phục hồi hoặc phá sản, các văn bản liên quan được gửi và thông báo cho người tham gia theo quy định nào?",
+      "retrieval_ms": 126.87,
+      "retrieved": [
+        {
+          "chunk_id": "37789f87-9332-5089-a245-235d0a4b254b",
+          "citation": "[142/2025/QH15, Điều 17. Cấp, tống đạt, thông báo văn bản trong vụ việc phục hồi, phá sản, Khoản 1]",
+          "score": 0.7396
+        },
+        {
+          "chunk_id": "6f4bc21c-3abc-53bf-983d-3193aabb395f",
+          "citation": "[142/2025/QH15, Điều 17. Cấp, tống đạt, thông báo văn bản trong vụ việc phục hồi, phá sản, Khoản 2]",
+          "score": 0.7264
+        },
+        {
+          "chunk_id": "d4e515b6-e221-52aa-a82a-153a5eedd20d",
+          "citation": "[142/2025/QH15, Điều 17. Cấp, tống đạt, thông báo văn bản trong vụ việc phục hồi, phá sản, Khoản 3]",
+          "score": 0.7198
+        },
+        {
+          "chunk_id": "54a5f0cd-bd5c-522f-872c-0b56b7ce1fb0",
+          "citation": "[64/2026/NĐ-CP, Điều 6. Thông báo, gửi văn bản, quyết định về thi hành quyết định tuyên bố phá sản]",
+          "score": 0.7187
+        },
+        {
+          "chunk_id": "718ea3e6-0d4b-59d6-89ce-9990dce3b1a6",
+          "citation": "[142/2025/QH15, Điều 17. Cấp, tống đạt, thông báo văn bản trong vụ việc phục hồi, phá sản, Khoản 4]",
+          "score": 0.7179
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 23554.53,
+      "answer": "Theo quy định tại Điều 17 của Luật Phục hồi, phá sản 2025 (142/2025/QH15), các văn bản liên quan được gửi và thông báo cho người tham gia thủ tục phục hồi hoặc phá sản theo quy định tại các Khoản 1, 2, 3 và 4 của Điều 17 như sau:\n\n1. [142/2025/QH15, Điều 17, Khoản 1] Người tiến hành thủ tục phục hồi, phá sản, người có thẩm quyền thực hiện việc cấp, tống đạt, thông báo văn bản cho người tham gia thủ tục phục hồi, phá sản theo quy định của Luật này, pháp luật về tố tụng dân sự, pháp luật về giao dịch điện tử.\n\n2. [142/2025/QH15, Điều 17, Khoản 2] Việc cấp, tống đạt, thông báo văn bản trong giải quyết vụ việc phục hồi, phá sản được thực hiện bằng phương thức trực tiếp, qua dịch vụ bưu chính, trên môi trường điện tử, thông báo trên phương tiện thông tin đại chúng, qua người được ủy quyền thực hiện việc cấp, tống đạt, thông báo, hoặc phương thức khác theo quy định của pháp luật.\n\n3. [142/2025/QH15, Điều 17, Khoản 3] Người tham gia thủ tục phục hồi, phá sản có quyền lựa chọn và đề nghị người tiến hành thủ tục phục hồi, phá sản thực hiện việc cấp, tống đạt, thông báo, gửi văn bản cho mình theo phương thức quy định tại khoản 2 Điều này.\n\n4. [142/2025/QH15, Điều 17, Khoản 4] Người tiến hành thủ tục phục hồi, phá sản, người có thẩm quyền đã hoàn thành việc cấp, tống đạt, thông báo theo phương thức quy định tại khoản 2 Điều này thì được coi là hợp lệ.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful to the context, accurately answers the question, and the contexts are appropriately ranked."
+      }
+    },
+    {
+      "id": "q015",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Những ai thì được phép nắm giữ loại cổ phần có nhiều phiếu biểu quyết hơn bình thường trong công ty cổ phần?",
+      "retrieval_ms": 121.46,
+      "retrieved": [
+        {
+          "chunk_id": "f36a967d-a5aa-5f27-ac38-4634408529d4",
+          "citation": "[99/2020/TT-BTC, Điều 12. Cổ phần ưu đãi biểu quyết và quyền của cổ đông sở hữu cổ phần ưu đãi biểu quyết, Khoản 1]",
+          "score": 0.7018
+        },
+        {
+          "chunk_id": "88992070-a979-5a6d-a61f-952f3f4b50b3",
+          "citation": "[59/2020/QH14, Điều 116. Cổ phần ưu đãi biểu quyết và quyền của cổ đông sở hữu cổ phần ưu đãi biểu quyết, Khoản 1]",
+          "score": 0.6861
+        },
+        {
+          "chunk_id": "7e716732-0a9b-5cc0-aac7-0a910951b3bd",
+          "citation": "[366/2025/NĐ-CP, Điều 26. Chuyển nhượng vốn đầu tư của doanh nghiệp tại công ty cổ phần và công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 6]",
+          "score": 0.6606
+        },
+        {
+          "chunk_id": "794eecd8-c741-5781-a2ab-405daf6c54f5",
+          "citation": "[99/2020/TT-BTC, Điều 12. Cổ phần ưu đãi biểu quyết và quyền của cổ đông sở hữu cổ phần ưu đãi biểu quyết, Khoản 2]",
+          "score": 0.6499
+        },
+        {
+          "chunk_id": "f029dc09-64cf-517b-adf3-c0ca11b3e69c",
+          "citation": "[159/2020/NĐ-CP, Điều 2. Đối tượng áp dụng, Khoản 3]",
+          "score": 0.6491
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 11519.47,
+      "answer": "Theo quy định tại Điều 12, Khoản 1 của Thông tư 99/2020/TT-BTC và Điều 116, Khoản 1 của Luật Doanh nghiệp 2020, chỉ có tổ chức được Chính phủ ủy quyền và cổ đông sáng lập được phép nắm giữ cổ phần ưu đãi biểu quyết. [99/2020/TT-BTC, Điều 12, Khoản 1] [59/2020/QH14, Điều 116, Khoản 1]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully accurate, relevant, and well-supported by the top retrieved context."
+      }
+    },
+    {
+      "id": "q016",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Những tổ chức nào được coi là người nộp thuế thu nhập doanh nghiệp tại Việt Nam?",
+      "retrieval_ms": 133.61,
+      "retrieved": [
+        {
+          "chunk_id": "122be388-607f-5052-82fe-93a11740d483",
+          "citation": "[67/2025/QH15, Điều 2. Người nộp thuế, Khoản 1]",
+          "score": 0.7422
+        },
+        {
+          "chunk_id": "7aa7ddf4-1840-5248-997d-94446d09c9d4",
+          "citation": "[67/2025/QH15, Điều 2. Người nộp thuế, Khoản 2]",
+          "score": 0.6887
+        },
+        {
+          "chunk_id": "ed6df88a-5fbd-5fb8-ac49-7115b9463ac8",
+          "citation": "[116/2020/QH14, Điều 1. Đối tượng áp dụng]",
+          "score": 0.6808
+        },
+        {
+          "chunk_id": "52431fe5-d74a-5fc0-8083-98572725dc6e",
+          "citation": "[114/2020/NĐ-CP, Điều 1. Đối tượng áp dụng]",
+          "score": 0.6609
+        },
+        {
+          "chunk_id": "ef4e75be-6499-5ce4-8b4a-ca7fc97d9867",
+          "citation": "[44/2021/NĐ-CP, Điều 2. Chi phí được trừ khi xác định thu nhập chịu thuế thu nhập doanh nghiệp, Khoản 2]",
+          "score": 0.6583
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 15105.23,
+      "answer": "Theo quy định tại Điều 2, Khoản 1 của Luật Thuế thu nhập doanh nghiệp 2025 (67/2025/QH15), người nộp thuế thu nhập doanh nghiệp tại Việt Nam bao gồm:\n\na) Doanh nghiệp được thành lập theo quy định của pháp luật Việt Nam;\n\nb) Doanh nghiệp được thành lập theo quy định của pháp luật nước ngoài có cơ sở thường trú hoặc không có cơ sở thường trú tại Việt Nam;\n\nc) Hợp tác xã, liên hiệp hợp tác xã được thành lập theo quy định của Luật Hợp tác xã;\n\nd) Đơn vị sự nghiệp được thành lập theo quy định của pháp luật Việt Nam;\n\nđ) Tổ chức khác có hoạt động sản xuất, kinh doanh có thu nhập.\n\nTrích dẫn: [67/2025/QH15, Điều 2, Khoản 1]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully supported answer addressing all parts of the user question with the correct top context match."
+      }
+    },
+    {
+      "id": "q017",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Biên bản cuộc họp của Hội đồng thành viên công ty TNHH 2 thành viên trở lên phải ghi nhận những nội dung chính nào trước khi kết thúc họp?",
+      "retrieval_ms": 134.39,
+      "retrieved": [
+        {
+          "chunk_id": "d7744249-bdf4-5bd3-9471-9db92c6dab98",
+          "citation": "[99/2020/TT-BTC, Điều 49. Biên bản họp Hội đồng thành viên, Khoản 2]",
+          "score": 0.7501
+        },
+        {
+          "chunk_id": "eedbf763-cc40-5eab-a0fb-9d144785508b",
+          "citation": "[59/2020/QH14, Điều 60. Biên bản họp Hội đồng thành viên, Khoản 2]",
+          "score": 0.7352
+        },
+        {
+          "chunk_id": "812cb38e-96a4-5e2a-9b17-d0f217636879",
+          "citation": "[99/2020/TT-BTC, Điều 49. Biên bản họp Hội đồng thành viên, Khoản 1]",
+          "score": 0.7036
+        },
+        {
+          "chunk_id": "a23d44da-0fe6-5671-a341-0c4ab22027d7",
+          "citation": "[116/2020/TT-BTC, Điều 23. Nghị quyết, Biên bản họp Đại hội đồng cổ đông, Khoản 2]",
+          "score": 0.6822
+        },
+        {
+          "chunk_id": "945d62ea-cd4a-5b8a-a34b-517e239d99b5",
+          "citation": "[99/2020/TT-BTC, Điều 46. Triệu tập họp Hội đồng thành viên, Khoản 5]",
+          "score": 0.675
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 17596.25,
+      "answer": "Biên bản cuộc họp của Hội đồng thành viên công ty TNHH 2 thành viên trở lên phải ghi nhận những nội dung chính sau trước khi kết thúc họp:\n\n- Thời gian và địa điểm họp; mục đích, chương trình họp;\n- Họ, tên, tỷ lệ phần vốn góp, số và ngày cấp giấy chứng nhận phần vốn góp của thành viên, người đại diện theo ủy quyền dự họp; họ, tên, tỷ lệ phần vốn góp, số và ngày cấp giấy chứng nhận phần vốn góp của thành viên, người đại diện theo ủy quyền của thành viên không dự họp;\n- Vấn đề được thảo luận và biểu quyết; tóm tắt ý kiến phát biểu của thành viên về từng vấn đề thảo luận;\n- Tổng số phiếu biểu quyết hợp lệ, không hợp lệ; tán thành, không tán thành, không có ý kiến đối với từng vấn đề biểu quyết;\n- Các quyết định được thông qua và tỷ lệ biểu quyết tương ứng;\n- Họ, tên, chữ ký và nội dung ý kiến của người dự họp không đồng ý thông qua biên bản họp (nếu có).\n\nTrích dẫn nguồn: [99/2020/TT-BTC, Điều 49, Khoản 2]; [59/2020/QH14, Điều 60, Khoản 2].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate and comprehensive response based entirely on the retrieved contexts."
+      }
+    },
+    {
+      "id": "q018",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Doanh nghiệp bảo hiểm muốn đầu tư ra nước ngoài thì cần xem quy định chi tiết về điều kiện và thủ tục ở đâu?",
+      "retrieval_ms": 141.12,
+      "retrieved": [
+        {
+          "chunk_id": "24252300-18c9-5531-aee5-d3803244ac97",
+          "citation": "[08/2022/QH15, Điều 100. Đầu tư ra nước ngoài, Khoản 5]",
+          "score": 0.7628
+        },
+        {
+          "chunk_id": "68b98abb-5819-588d-909d-34deb12abda5",
+          "citation": "[08/2022/QH15, Điều 100. Đầu tư ra nước ngoài, Khoản 3]",
+          "score": 0.7463
+        },
+        {
+          "chunk_id": "0bcdc112-a910-5b12-89f8-c506bae29c00",
+          "citation": "[08/2022/QH15, Điều 100. Đầu tư ra nước ngoài, Khoản 1]",
+          "score": 0.7374
+        },
+        {
+          "chunk_id": "ebc5a2e4-5e4c-5aaf-8668-dbf296d0c002",
+          "citation": "[08/2022/QH15, Điều 100. Đầu tư ra nước ngoài, Khoản 2]",
+          "score": 0.733
+        },
+        {
+          "chunk_id": "aa2ea744-b980-5554-9962-6c75b05f6cc0",
+          "citation": "[08/2022/QH15, Điều 99. Quy định chung về đầu tư, Khoản 2]",
+          "score": 0.7032
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 7337.11,
+      "answer": "Doanh nghiệp bảo hiểm muốn đầu tư ra nước ngoài cần xem quy định chi tiết về điều kiện và thủ tục tại [08/2022/QH15, Điều 100, Khoản 5].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response accurately answers the question based on the retrieved context."
+      }
+    },
+    {
+      "id": "q019",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Khi bị Bộ Tài chính đình chỉ các lãnh đạo chủ chốt như Giám đốc hay Chủ tịch HĐQT, công ty bảo hiểm có mấy ngày để nộp hồ sơ xin duyệt người thay thế?",
+      "retrieval_ms": 140.15,
+      "retrieved": [
+        {
+          "chunk_id": "0a5cb8be-d3d3-57d8-a387-218c79dd652f",
+          "citation": "[08/2022/QH15, Điều 83. Đình chỉ, tạm đình chỉ việc thực thi quyền, nghĩa vụ của Chủ tịch Hội đồng quản trị, Chủ tịch Hội đồng thành viên, Giám đốc hoặc Tổng giám đốc, Chuyên gia tính toán, Khoản 2]",
+          "score": 0.7374
+        },
+        {
+          "chunk_id": "d3fcb92e-76f2-55a9-a5b1-12af3ca3cece",
+          "citation": "[67/2023/TT-BTC, Điều 58. Nội dung báo cáo, Khoản 7]",
+          "score": 0.6483
+        },
+        {
+          "chunk_id": "e7b47c41-b14e-5828-8198-9066b839d273",
+          "citation": "[139/2025/QH15, Điều 1. Sửa đổi, bổ sung một số điều của Luật Kinh doanh bảo hiểm, Khoản 2]",
+          "score": 0.6476
+        },
+        {
+          "chunk_id": "e152cf54-b05e-5171-a6c4-1dcc9122405e",
+          "citation": "[08/2022/QH15, Điều 74. Những thay đổi phải được chấp thuận hoặc phải thông báo, Khoản 2]",
+          "score": 0.6431
+        },
+        {
+          "chunk_id": "41504315-59a1-5426-8c0a-2ae3caa39593",
+          "citation": "[99/2020/TT-BTC, Điều 13. Chấm dứt quyền, nghĩa vụ của công ty quản lý quỹ đối với khách hàng ủy thác và thay thế công ty quản lý quỹ, Khoản 3]",
+          "score": 0.6388
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 9187.26,
+      "answer": "Theo quy định tại Điều 83, Khoản 2 của Luật Kinh doanh bảo hiểm 2022 (08/2022/QH15), khi bị Bộ Tài chính đình chỉ các lãnh đạo chủ chốt như Giám đốc hay Chủ tịch HĐQT, công ty bảo hiểm có thời hạn 75 ngày để nộp hồ sơ hợp lệ đề nghị Bộ Tài chính chấp thuận người thay thế. [08/2022/QH15, Điều 83, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully faithful answer based on the top-ranked retrieved context."
+      }
+    },
+    {
+      "id": "q020",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Doanh nghiệp của tôi muốn nộp đơn yêu cầu giải quyết thủ tục phá sản thì nộp ở Tòa án nào?",
+      "retrieval_ms": 168.16,
+      "retrieved": [
+        {
+          "chunk_id": "254a4fd1-55f3-5404-88bd-43308b81ec49",
+          "citation": "[142/2025/QH15, Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản, Khoản 3]",
+          "score": 0.6696
+        },
+        {
+          "chunk_id": "92b40fad-6f47-5e68-ac18-8f768d66b3e2",
+          "citation": "[142/2025/QH15, Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản, Khoản 6]",
+          "score": 0.6644
+        },
+        {
+          "chunk_id": "a1d1b387-b20b-5d2f-a584-005deefd7da7",
+          "citation": "[142/2025/QH15, Điều 39. Xử lý, thụ lý đơn yêu cầu áp dụng thủ tục phá sản, Khoản 8]",
+          "score": 0.6605
+        },
+        {
+          "chunk_id": "7caa091a-6255-5433-942f-1872f3f69b16",
+          "citation": "[142/2025/QH15, Điều 39. Xử lý, thụ lý đơn yêu cầu áp dụng thủ tục phá sản, Khoản 1]",
+          "score": 0.6584
+        },
+        {
+          "chunk_id": "819be098-335a-55ad-9195-1fa7aec4ce84",
+          "citation": "[142/2025/QH15, Điều 38. Người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản, Khoản 2]",
+          "score": 0.6554
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr@5": 0.0,
+        "ndcg@5": 0.0
+      },
+      "e2e_ms": 11812.88,
+      "answer": "Theo quy định tại Điều 39, Khoản 1 của Luật Phục hồi, phá sản 2025 [142/2025/QH15, Điều 39, Khoản 1], người có quyền, nghĩa vụ nộp đơn yêu cầu áp dụng thủ tục phá sản phải nộp đơn, danh sách chủ nợ, người mắc nợ (nếu có) và tài liệu, chứng cứ kèm theo đến Tòa án có thẩm quyền. Tuy nhiên, văn bản pháp luật không cụ thể chỉ định Tòa án cụ thể nào sẽ thụ lý đơn yêu cầu áp dụng thủ tục phá sản. Do đó, cần tham khảo quy định của Tòa án nhân dân tối cao về thẩm quyền thụ lý để xác định Tòa án cụ thể.\n\nTrích dẫn: [142/2025/QH15, Điều 39, Khoản 8] và [142/2025/QH15, Điều 38, Khoản 6].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "error": "Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+      }
+    },
+    {
+      "id": "q021",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Công ty cổ phần muốn quyết định chiến lược phát triển trung hạn và kế hoạch kinh doanh hằng năm thì thuộc thẩm quyền của cơ quan nào?",
+      "retrieval_ms": 418.78,
+      "retrieved": [
+        {
+          "chunk_id": "c53abd27-c0db-5ecd-88ff-62a3e91df845",
+          "citation": "[59/2020/QH14, Điều 153. Hội đồng quản trị, Khoản 2]",
+          "score": 0.6679
+        },
+        {
+          "chunk_id": "7803c304-33b5-5153-a7c8-4276984c9c72",
+          "citation": "[366/2025/NĐ-CP, Điều 18. Chiến lược phát triển của doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 2]",
+          "score": 0.6671
+        },
+        {
+          "chunk_id": "1d162215-feac-524a-8b35-1bdc26f16606",
+          "citation": "[366/2025/NĐ-CP, Điều 18. Chiến lược phát triển của doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 6]",
+          "score": 0.666
+        },
+        {
+          "chunk_id": "c4e2fbf1-a4ea-51a0-8782-9abf592c295b",
+          "citation": "[97/2024/NĐ-CP, Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 10/2019/NĐ-CP ngày 30 tháng 01 năm 2019 của Chính phủ về thực hiện quyền, trách nhiệm của đại diện chủ sở hữu như sau:, Khoản 3]",
+          "score": 0.6651
+        },
+        {
+          "chunk_id": "6fe4b7cb-679b-53cd-97d0-6c9b3f78b59a",
+          "citation": "[366/2025/NĐ-CP, Điều 18. Chiến lược phát triển của doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 1]",
+          "score": 0.6647
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 17037.45,
+      "answer": "Theo quy định tại Điều 153, Khoản 2 của Luật Doanh nghiệp 2020 [59/2020/QH14, Điều 153, Khoản 2], việc quyết định chiến lược, kế hoạch phát triển trung hạn và kế hoạch kinh doanh hằng năm của công ty thuộc thẩm quyền của Hội đồng quản trị.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and directly supported by the top retrieved context."
+      }
+    },
+    {
+      "id": "q022",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Số tiền bảo hiểm được xác định thế nào trong hợp đồng?",
+      "retrieval_ms": 134.08,
+      "retrieved": [
+        {
+          "chunk_id": "7739dc40-f840-50f8-8867-db4d603919df",
+          "citation": "[08/2022/QH15, Điều 45. Số tiền bảo hiểm]",
+          "score": 0.7552
+        },
+        {
+          "chunk_id": "2a055d58-18ad-5599-8e8c-da8fa278204d",
+          "citation": "[67/2023/TT-BTC, Điều 10. Số tiền bảo hiểm]",
+          "score": 0.737
+        },
+        {
+          "chunk_id": "5977b6b6-4c63-5802-b729-a4c896817876",
+          "citation": "[08/2022/QH15, Điều 4. Giải thích từ ngữ, Khoản 16]",
+          "score": 0.6731
+        },
+        {
+          "chunk_id": "9500362c-678b-586d-bbb4-4418a22cfa08",
+          "citation": "[67/2023/TT-BTC, Điều 17. Mức phí bảo hiểm, phương thức đóng phí bảo hiểm]",
+          "score": 0.6722
+        },
+        {
+          "chunk_id": "d07c2e5a-6df7-5d4d-ace7-89cc834a275e",
+          "citation": "[08/2022/QH15, Điều 17. Nội dung của hợp đồng bảo hiểm, Khoản 1]",
+          "score": 0.6703
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 11703.58,
+      "answer": "Số tiền bảo hiểm được xác định trong hợp đồng bảo hiểm thông qua thỏa thuận giữa bên mua bảo hiểm và doanh nghiệp bảo hiểm, chi nhánh doanh nghiệp bảo hiểm phi nhân thọ nước ngoài. Theo [08/2022/QH15, Điều 45, Khoản 1], số tiền bảo hiểm là số tiền mà bên mua bảo hiểm và doanh nghiệp bảo hiểm thỏa thuận trong hợp đồng bảo hiểm để bảo hiểm cho tài sản và thiệt hại trên cơ sở yêu cầu của bên mua bảo hiểm theo quy định của Luật này.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and based on accurately retrieved context."
+      }
+    },
+    {
+      "id": "q023",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Trong thủ tục hành chính về doanh nghiệp, hoạt động đăng ký doanh nghiệp bao gồm những việc gì?",
+      "retrieval_ms": 126.59,
+      "retrieved": [
+        {
+          "chunk_id": "53c9f09b-ada6-565b-8c94-3c9158cb6cfc",
+          "citation": "[01/2021/NĐ-CP, Điều 3. Giải thích từ ngữ, Khoản 1]",
+          "score": 0.7402
+        },
+        {
+          "chunk_id": "784dff06-faf7-54bd-8730-b2c42502f47b",
+          "citation": "[168/2025/NĐ-CP, Điều 3. Giải thích từ ngữ, Khoản 1]",
+          "score": 0.7365
+        },
+        {
+          "chunk_id": "5a042709-8598-5b1d-8482-15420ba8ab5a",
+          "citation": "[01/2021/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.71
+        },
+        {
+          "chunk_id": "445eb406-07cf-5edd-a28e-b30d64bbdf63",
+          "citation": "[168/2025/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.7017
+        },
+        {
+          "chunk_id": "19b7670f-aa3a-540f-8d0d-be95f24cff67",
+          "citation": "[59/2020/QH14, Điều 26. Trình tự, thủ tục đăng ký doanh nghiệp, Khoản 1]",
+          "score": 0.6992
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 15208.92,
+      "answer": "Hoạt động đăng ký doanh nghiệp bao gồm việc đăng ký thông tin về doanh nghiệp dự kiến thành lập, đăng ký thay đổi thông tin đăng ký doanh nghiệp, đăng ký hoạt động chi nhánh, văn phòng đại diện, địa điểm kinh doanh, và các nghĩa vụ đăng ký, thông báo khác theo quy định của Nghị định.\n\nTrích dẫn từ Nghị định 01/2021/NĐ-CP về đăng ký doanh nghiệp [01/2021/NĐ-CP, Điều 3, Khoản 1] và Nghị định 168/2025/NĐ-CP về đăng ký doanh nghiệp [168/2025/NĐ-CP, Điều 3, Khoản 1]:\n\n- [01/2021/NĐ-CP, Điều 3, Khoản 1]\n- [168/2025/NĐ-CP, Điều 3, Khoản 1]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.85,
+        "context_precision": 0.5,
+        "reason": "The system answer is faithful to the retrieved contexts, but misses some details compared to the ground truth and retrieved context [2] which was ranked second."
+      }
+    },
+    {
+      "id": "q024",
+      "category": "paraphrase",
+      "answerable": true,
+      "question": "Khi làm hồ sơ xin kinh doanh trò chơi điện tử có thưởng, doanh nghiệp cần chuẩn bị giấy tờ gì về chỗ ở cho khách du lịch?",
+      "retrieval_ms": 119.36,
+      "retrieved": [
+        {
+          "chunk_id": "857e3cee-fd85-51d3-b15d-6316b653baa3",
+          "citation": "[121/2021/NĐ-CP, Điều 21. Hồ sơ đề nghị cấp Giấy chứng nhận đủ điều kiện kinh doanh, Khoản 3]",
+          "score": 0.7655
+        },
+        {
+          "chunk_id": "406ef728-c267-5b63-843c-da09d9d2ff7a",
+          "citation": "[121/2021/NĐ-CP, Điều 21. Hồ sơ đề nghị cấp Giấy chứng nhận đủ điều kiện kinh doanh, Khoản 4]",
+          "score": 0.7614
+        },
+        {
+          "chunk_id": "2f3033a8-a025-5177-9abb-d0d89c5b69a0",
+          "citation": "[121/2021/NĐ-CP, Điều 42. Quy định chuyển tiếp, Khoản 1]",
+          "score": 0.7585
+        },
+        {
+          "chunk_id": "e9375944-6d8f-5b5a-8b91-6e6832514ae1",
+          "citation": "[121/2021/NĐ-CP, Điều 21. Hồ sơ đề nghị cấp Giấy chứng nhận đủ điều kiện kinh doanh, Khoản 7]",
+          "score": 0.7567
+        },
+        {
+          "chunk_id": "489db90e-fb0d-5507-be60-cfbfc1c6a04f",
+          "citation": "[121/2021/NĐ-CP, Điều 23. Giấy chứng nhận đủ điều kiện kinh doanh, Khoản 1]",
+          "score": 0.7314
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 15512.68,
+      "answer": "Khi làm hồ sơ xin kinh doanh trò chơi điện tử có thưởng, doanh nghiệp cần chuẩn bị các giấy tờ sau về chỗ ở cho khách du lịch:\n\n1. Bản sao quyết định xếp hạng cơ sở lưu trú du lịch của cơ quan quản lý nhà nước có thẩm quyền cấp.\n2. Tài liệu chứng minh doanh nghiệp đứng tên sở hữu cơ sở lưu trú du lịch đó.\n3. Hồ sơ chứng minh số lượng buồng lưu trú đã đưa vào kinh doanh tại cơ sở lưu trú du lịch.\n\nTrích dẫn từ Nghị định 121/2021/NĐ-CP:\n- Khoản 3 Điều 21: Bản sao quyết định xếp hạng cơ sở lưu trú du lịch và tài liệu chứng minh doanh nghiệp sở hữu cơ sở lưu trú du lịch.\n- Khoản 4 Điều 21: Hồ sơ chứng minh số lượng buồng lưu trú đã đưa vào kinh doanh tại cơ sở lưu trú du lịch.",
+      "citation_in_context": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, faithful, and well-supported answer based on relevant retrieved contexts."
+      }
+    },
+    {
+      "id": "q025",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Khi thực hiện thủ tục đăng ký hộ kinh doanh, người thành lập hộ kinh doanh phải nộp bao nhiêu bộ hồ sơ tại Cơ quan đăng ký kinh doanh cấp huyện?",
+      "retrieval_ms": 121.11,
+      "retrieved": [
+        {
+          "chunk_id": "38f4d93a-f228-5b49-8893-02464a4a7d87",
+          "citation": "[01/2021/NĐ-CP, Điều 85. Số lượng hồ sơ đăng ký hộ kinh doanh]",
+          "score": 0.8118
+        },
+        {
+          "chunk_id": "a090ac8a-b4d5-55c4-a0fa-2f05c63b30e2",
+          "citation": "[168/2025/NĐ-CP, Điều 90. Số lượng hồ sơ đăng ký hộ kinh doanh]",
+          "score": 0.7771
+        },
+        {
+          "chunk_id": "b7f025c3-b83f-5565-b257-160a367bb6ee",
+          "citation": "[168/2025/NĐ-CP, Điều 99. Hồ sơ, trình tự, thủ tục đăng ký thành lập hộ kinh doanh, Khoản 2]",
+          "score": 0.7087
+        },
+        {
+          "chunk_id": "d481ffdc-80b4-5171-98be-e115374d2c04",
+          "citation": "[01/2021/NĐ-CP, Điều 87. Đăng ký hộ kinh doanh, Khoản 2]",
+          "score": 0.7082
+        },
+        {
+          "chunk_id": "c2537cbd-c76a-5116-af4c-547bfb887c45",
+          "citation": "[01/2021/NĐ-CP, Điều 84. Nguyên tắc áp dụng trong đăng ký hộ kinh doanh]",
+          "score": 0.695
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 10158.5,
+      "answer": "Theo quy định tại Điều 85 của Nghị định 01/2021/NĐ-CP về đăng ký doanh nghiệp [01/2021/NĐ-CP, Điều 85, Khoản 1], người thành lập hộ kinh doanh phải nộp 01 bộ hồ sơ tại Cơ quan đăng ký kinh doanh cấp huyện khi thực hiện thủ tục đăng ký hộ kinh doanh.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully faithful answer based on the relevant retrieved context."
+      }
+    },
+    {
+      "id": "q026",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Luật Doanh nghiệp 2020 quy định phạm vi điều chỉnh đối với những loại hình doanh nghiệp nào?",
+      "retrieval_ms": 115.61,
+      "retrieved": [
+        {
+          "chunk_id": "3790b5c0-7611-58f9-98c5-ccaa21b9da72",
+          "citation": "[59/2020/QH14, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.7437
+        },
+        {
+          "chunk_id": "acf7d579-f818-517a-9b8f-7e120e1d825d",
+          "citation": "[47/2021/NĐ-CP, Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng.]",
+          "score": 0.7071
+        },
+        {
+          "chunk_id": "7914fa51-717b-5b50-a180-70c979f10c91",
+          "citation": "[80/2021/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6881
+        },
+        {
+          "chunk_id": "d8bc3ff8-b0f5-501c-9756-5f12a2b7227d",
+          "citation": "[10/2020/NQ-HĐND, Điều 1. Phạm vi điều chỉnh, đối tượng áp dụng]",
+          "score": 0.6851
+        },
+        {
+          "chunk_id": "1ca9810d-48aa-55b6-a3bb-451f80918c4b",
+          "citation": "[10/2020/NQ-HĐND, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6801
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 8768.96,
+      "answer": "Luật Doanh nghiệp 2020 (59/2020/QH14, Điều 1, Khoản 1) quy định phạm vi điều chỉnh đối với các loại hình doanh nghiệp bao gồm công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh và doanh nghiệp tư nhân.",
+      "citation_in_context": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95,
+        "context_precision": 1.0,
+        "reason": "The system response is highly accurate, well-grounded, and relevant to the question."
+      }
+    },
+    {
+      "id": "q027",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Kiểm soát viên Quỹ hợp tác xã địa phương có nhiệm kỳ tối đa là bao nhiêu năm và được bổ nhiệm lại mấy nhiệm kỳ?",
+      "retrieval_ms": 128.81,
+      "retrieved": [
+        {
+          "chunk_id": "906d3af5-bbb3-5a09-9cf9-1b324b9f51ec",
+          "citation": "[45/2021/NĐ-CP, Điều 11. Kiểm soát viên Quỹ hợp tác xã trung ương, Khoản 2]",
+          "score": 0.7834
+        },
+        {
+          "chunk_id": "b6df5597-8af8-5fa7-820a-dd166b22487f",
+          "citation": "[45/2021/NĐ-CP, Điều 17. Quyền hạn, trách nhiệm của Ủy ban nhân dân cấp tỉnh và Liên minh hợp tác xã cấp tỉnh; cơ cấu tổ chức, bộ máy của Quỹ hợp tác xã địa phương hoạt động theo mô hình công ty trách nhiệm hữu hạn một thành viên do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 5]",
+          "score": 0.7369
+        },
+        {
+          "chunk_id": "4c502867-e870-5c58-a8b2-4710c412dfae",
+          "citation": "[45/2021/NĐ-CP, Điều 18. Cơ cấu tổ chức, bộ máy của Quỹ hợp tác xã địa phương hoạt động theo mô hình hợp tác xã, Khoản 4]",
+          "score": 0.7369
+        },
+        {
+          "chunk_id": "07704d0b-2513-5145-b22d-e02f845ef440",
+          "citation": "[45/2021/NĐ-CP, Điều 17. Quyền hạn, trách nhiệm của Ủy ban nhân dân cấp tỉnh và Liên minh hợp tác xã cấp tỉnh; cơ cấu tổ chức, bộ máy của Quỹ hợp tác xã địa phương hoạt động theo mô hình công ty trách nhiệm hữu hạn một thành viên do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 6]",
+          "score": 0.7197
+        },
+        {
+          "chunk_id": "3b7e15cc-1830-5d58-a2bc-dded1ec977f9",
+          "citation": "[17/2023/QH15, Điều 72. Kiểm soát viên theo tổ chức quản trị rút gọn, Khoản 2]",
+          "score": 0.719
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 12927.13,
+      "answer": "Theo quy định tại Điều 18, Khoản 4 của Nghị định 45/2021/NĐ-CP về thành lập, tổ chức và hoạt động của Quỹ hỗ trợ phát triển hợp tác xã:\n\n- Kiểm soát viên Quỹ hợp tác xã địa phương có nhiệm kỳ không quá 05 năm.\n- Có thể được bầu, bổ nhiệm lại nhưng không quá 02 nhiệm kỳ.\n\nTrích dẫn nguồn: [45/2021/NĐ-CP, Điều 18, Khoản 4]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.75,
+        "reason": "The system provided an accurate and complete answer based on the retrieved contexts, although the top context was slightly misplaced."
+      }
+    },
+    {
+      "id": "q028",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Việc giải thể doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ phải phù hợp với văn bản nào đã được phê duyệt?",
+      "retrieval_ms": 121.72,
+      "retrieved": [
+        {
+          "chunk_id": "2f68a168-cf37-50b6-8856-188dca95102e",
+          "citation": "[23/2022/NĐ-CP, Điều 42. Quyết định giải thể doanh nghiệp, Khoản 1]",
+          "score": 0.7543
+        },
+        {
+          "chunk_id": "37761fb4-826f-5fb8-a826-36851df9e1bf",
+          "citation": "[23/2022/NĐ-CP, Điều 39. Điều kiện giải thể doanh nghiệp, Khoản 1]",
+          "score": 0.7485
+        },
+        {
+          "chunk_id": "d40f6181-9780-58d3-af4e-17448298941e",
+          "citation": "[23/2022/NĐ-CP, Điều 39. Điều kiện giải thể doanh nghiệp, Khoản 3]",
+          "score": 0.7419
+        },
+        {
+          "chunk_id": "ddaa0a72-505f-59e8-be4e-6c218b8640ac",
+          "citation": "[57/2026/NĐ-CP, Điều 71. Quyết định giải thể doanh nghiệp, Khoản 1]",
+          "score": 0.7395
+        },
+        {
+          "chunk_id": "f9cff784-0399-5844-ba5d-9df8f6637323",
+          "citation": "[23/2022/NĐ-CP, Điều 45. Trách nhiệm của doanh nghiệp bị giải thể, Khoản 2]",
+          "score": 0.7393
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "e2e_ms": 10801.28,
+      "answer": "Việc giải thể doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ phải phù hợp với văn bản về sắp xếp, đổi mới doanh nghiệp đã được Thủ tướng Chính phủ phê duyệt. [23/2022/NĐ-CP, Điều 39, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.75,
+        "reason": "The system answer is completely accurate, highly relevant, and supported by the retrieved contexts, although the specific answering context appeared at rank 3."
+      }
+    },
+    {
+      "id": "q029",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Biện pháp khắc phục hậu quả nào được áp dụng đối với hành vi vi phạm quy định về thành lập, đăng ký hoạt động trung tâm trọng tài mà có số lợi bất hợp pháp?",
+      "retrieval_ms": 129.79,
+      "retrieved": [
+        {
+          "chunk_id": "b15561c0-fd19-56db-8a97-cfa8ee18bb75",
+          "citation": "[82/2020/NĐ-CP, Điều 25. Hành vi vi phạm quy định về việc thành lập, đăng ký hoạt động trung tâm trọng tài, chi nhánh của trung tâm trọng tài, chi nhánh, văn phòng đại diện của tổ chức trọng tài nước ngoài tại Việt Nam, Khoản 3]",
+          "score": 0.7805
+        },
+        {
+          "chunk_id": "11d321e6-abfa-5ee7-84d2-5a5fb92deb52",
+          "citation": "[82/2020/NĐ-CP, Điều 26. Hành vi vi phạm quy định về hoạt động của trung tâm trọng tài, chi nhánh của trung tâm trọng tài; chi nhánh, văn phòng đại diện của tổ chức trọng tài nước ngoài tại Việt Nam, Khoản 5]",
+          "score": 0.7602
+        },
+        {
+          "chunk_id": "d80e9f66-5bad-50cc-a953-b41ed8eab03d",
+          "citation": "[82/2020/NĐ-CP, Điều 27. Hành vi vi phạm quy định về hoạt động của trọng tài viên, Khoản 3]",
+          "score": 0.7376
+        },
+        {
+          "chunk_id": "58628a8f-a294-52df-b379-8149e371969c",
+          "citation": "[82/2020/NĐ-CP, Điều 25. Hành vi vi phạm quy định về việc thành lập, đăng ký hoạt động trung tâm trọng tài, chi nhánh của trung tâm trọng tài, chi nhánh, văn phòng đại diện của tổ chức trọng tài nước ngoài tại Việt Nam, Khoản 1]",
+          "score": 0.7198
+        },
+        {
+          "chunk_id": "02a4e6ff-8eb9-5f64-b5e0-7b5762624d5d",
+          "citation": "[82/2020/NĐ-CP, Điều 26. Hành vi vi phạm quy định về hoạt động của trung tâm trọng tài, chi nhánh của trung tâm trọng tài; chi nhánh, văn phòng đại diện của tổ chức trọng tài nước ngoài tại Việt Nam, Khoản 3]",
+          "score": 0.7195
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 15345.89,
+      "answer": "Theo quy định tại Điều 25, Khoản 3 của Nghị định 82/2020/NĐ-CP, biện pháp khắc phục hậu quả được áp dụng đối với hành vi vi phạm quy định về thành lập, đăng ký hoạt động trung tâm trọng tài mà có số lợi bất hợp pháp là:\n\na) Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại khoản 1 Điều này. [82/2020/NĐ-CP, Điều 25, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 0.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.2,
+        "reason": "The system hallucinated the answer since the retrieved contexts do not contain the specific regulation stating that forcing the return of illegal profits applies to this violation."
+      }
+    },
+    {
+      "id": "q030",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Hằng năm, Bộ Tài chính phải báo cáo Chính phủ về kết quả giám sát, kiểm tra hoạt động doanh nghiệp nhà nước trước ngày nào?",
+      "retrieval_ms": 118.83,
+      "retrieved": [
+        {
+          "chunk_id": "2a5deacc-110b-59f0-a295-acef0c45bf28",
+          "citation": "[365/2025/NĐ-CP, Điều 13. Xử lý kết quả giám sát, kiểm tra, Khoản 1]",
+          "score": 0.7266
+        },
+        {
+          "chunk_id": "a9113663-2612-5d56-9cec-aba8dac14aa6",
+          "citation": "[365/2025/NĐ-CP, Điều 39. Báo cáo tình hình hoạt động của doanh nghiệp, Khoản 4]",
+          "score": 0.7154
+        },
+        {
+          "chunk_id": "1ac85a9a-ba3a-538b-b9d4-25ddbea93fbf",
+          "citation": "[365/2025/NĐ-CP, Điều 17. Tổ chức thực hiện kiểm tra, Khoản 2]",
+          "score": 0.7108
+        },
+        {
+          "chunk_id": "f255383a-73f3-593c-9a12-3e470af6821a",
+          "citation": "[365/2025/NĐ-CP, Điều 43. Công khai thông tin của Bộ Tài chính, Khoản 1]",
+          "score": 0.7058
+        },
+        {
+          "chunk_id": "81775b5c-ea8d-5d9f-a7e3-2fb39e1d0da5",
+          "citation": "[365/2025/NĐ-CP, Điều 39. Báo cáo tình hình hoạt động của doanh nghiệp, Khoản 1]",
+          "score": 0.7009
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 10782.66,
+      "answer": "Hằng năm, Bộ Tài chính phải báo cáo Chính phủ về kết quả giám sát, kiểm tra hoạt động doanh nghiệp nhà nước trước ngày 31 tháng 10 hằng năm. [365/2025/NĐ-CP, Điều 13, Khoản 1a]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and the most relevant context is ranked first."
+      }
+    },
+    {
+      "id": "q031",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Mức phạt tiền đối với hành vi cố ý cung cấp thông tin, tài liệu sai sự thật về vụ việc trợ giúp pháp lý là bao nhiêu?",
+      "retrieval_ms": 136.56,
+      "retrieved": [
+        {
+          "chunk_id": "e765995a-924c-5f2b-871b-e5528dad12ac",
+          "citation": "[82/2020/NĐ-CP, Điều 51. Hành vi vi phạm quy định về người được trợ giúp pháp lý, Khoản 1]",
+          "score": 0.805
+        },
+        {
+          "chunk_id": "71783e0c-ca91-51ec-b77b-1ec93211e43d",
+          "citation": "[82/2020/NĐ-CP, Điều 52. Hành vi vi phạm quy định về người thực hiện trợ giúp pháp lý, Khoản 4]",
+          "score": 0.7598
+        },
+        {
+          "chunk_id": "97adf8cb-798b-5f9d-b9c9-fa555e79031e",
+          "citation": "[82/2020/NĐ-CP, Điều 53. Hành vi vi phạm quy định về tổ chức tham gia trợ giúp pháp lý, Khoản 2]",
+          "score": 0.7464
+        },
+        {
+          "chunk_id": "d3ac6616-bf5a-544c-8a81-060ffb3671b0",
+          "citation": "[82/2020/NĐ-CP, Điều 52. Hành vi vi phạm quy định về người thực hiện trợ giúp pháp lý, Khoản 2]",
+          "score": 0.7276
+        },
+        {
+          "chunk_id": "50869a3c-914b-54a7-b6fc-e403d8195bc0",
+          "citation": "[82/2020/NĐ-CP, Điều 51. Hành vi vi phạm quy định về người được trợ giúp pháp lý, Khoản 2]",
+          "score": 0.7262
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 11824.82,
+      "answer": "Mức phạt tiền đối với hành vi cố ý cung cấp thông tin, tài liệu sai sự thật về vụ việc trợ giúp pháp lý là từ 300.000 đồng đến 500.000 đồng. Theo [82/2020/NĐ-CP, Điều 51, Khoản 1].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully faithful answer based on the top-ranked context."
+      }
+    },
+    {
+      "id": "q032",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Khi tổ chức thực hiện cổ phần hóa các Tập đoàn kinh tế, Tổng công ty, doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ thuộc thẩm quyền Thủ tướng Chính phủ quyết định cổ phần hóa, thành phần Ban Chỉ đạo có đại diện của những cơ quan nào theo đề nghị của cơ quan đại diện chủ sở hữu?",
+      "retrieval_ms": 134.9,
+      "retrieved": [
+        {
+          "chunk_id": "a63e6e7f-0145-552d-8d0f-525e0d7e9001",
+          "citation": "[57/2026/NĐ-CP, Điều 46. Thẩm quyền và trách nhiệm trong tổ chức thực hiện cổ phần hóa, Khoản 3]",
+          "score": 0.7862
+        },
+        {
+          "chunk_id": "4d31a623-d17f-5b5a-91c3-3fef8f98c089",
+          "citation": "[05/2022/TT-BTC, Điều 9. Trách nhiệm của Ban chỉ đạo cổ phần hóa/tái cơ cấu, Khoản 1]",
+          "score": 0.7724
+        },
+        {
+          "chunk_id": "ae0faccd-54d2-54e4-8227-4d667481878e",
+          "citation": "[57/2026/NĐ-CP, Điều 46. Thẩm quyền và trách nhiệm trong tổ chức thực hiện cổ phần hóa, Khoản 1]",
+          "score": 0.7567
+        },
+        {
+          "chunk_id": "03858c5b-86c6-5e20-9b37-bdb2072d88da",
+          "citation": "[57/2026/NĐ-CP, Điều 48. Trình tự cổ phần hóa, Khoản 2]",
+          "score": 0.7508
+        },
+        {
+          "chunk_id": "7fc7adc1-59ca-5177-9716-57a22884262b",
+          "citation": "[57/2026/NĐ-CP, Điều 46. Thẩm quyền và trách nhiệm trong tổ chức thực hiện cổ phần hóa, Khoản 2]",
+          "score": 0.7496
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 43232.93,
+      "answer": "Theo quy định tại [57/2026/NĐ-CP, Điều 46, Khoản 3], thành phần Ban Chỉ đạo do Bộ trưởng, Thủ trưởng cơ quan ngang bộ, cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân tỉnh, thành phố quyết định. Đối với các đơn vị nêu tại điểm a khoản 1 Điều này, thành viên Ban Chỉ đạo có đại diện của Ban Chỉ đạo Đổi mới và Phát triển doanh nghiệp và Bộ Tài chính theo đề nghị của cơ quan đại diện chủ sở hữu.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful to the contexts, directly answers the question matching the ground truth, and the top contexts correctly contain the necessary provisions."
+      }
+    },
+    {
+      "id": "q033",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Khi cơ quan đăng ký kinh doanh cấp huyện nhận được văn bản đề nghị thu hồi Giấy chứng nhận đăng ký hợp tác xã từ cơ quan nhà nước có thẩm quyền, thời hạn bao lâu để cơ quan này ra thông báo vi phạm và quyết định thu hồi?",
+      "retrieval_ms": 149.87,
+      "retrieved": [
+        {
+          "chunk_id": "4652e824-7bf1-5422-934f-e23dccc99e9d",
+          "citation": "[92/2024/NĐ-CP, Điều 53. Trình tự, thủ tục thu hồi Giấy chứng nhận đăng ký hợp tác xã, Khoản 4]",
+          "score": 0.8298
+        },
+        {
+          "chunk_id": "a179f744-51ee-59f4-aead-a8c7a54743b3",
+          "citation": "[92/2024/NĐ-CP, Điều 53. Trình tự, thủ tục thu hồi Giấy chứng nhận đăng ký hợp tác xã, Khoản 6]",
+          "score": 0.8279
+        },
+        {
+          "chunk_id": "0bd7be84-dc03-5776-a6ce-543b76bddce5",
+          "citation": "[92/2024/NĐ-CP, Điều 53. Trình tự, thủ tục thu hồi Giấy chứng nhận đăng ký hợp tác xã, Khoản 3]",
+          "score": 0.8204
+        },
+        {
+          "chunk_id": "21db75ac-1b31-5074-883f-cd2c4f1a9a70",
+          "citation": "[92/2024/NĐ-CP, Điều 53. Trình tự, thủ tục thu hồi Giấy chứng nhận đăng ký hợp tác xã, Khoản 2]",
+          "score": 0.8198
+        },
+        {
+          "chunk_id": "f9e2c95c-0977-555e-8d11-c33df442941f",
+          "citation": "[92/2024/NĐ-CP, Điều 64. Trình tự, thủ tục thu hồi, hủy bỏ quyết định thu hồi và khôi phục Giấy chứng nhận đăng ký tổ hợp tác, Khoản 5]",
+          "score": 0.8162
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 24110.8,
+      "answer": "Theo quy định tại [92/2024/NĐ-CP, Điều 53, Khoản 4], khi cơ quan đăng ký kinh doanh cấp huyện nhận được văn bản đề nghị thu hồi Giấy chứng nhận đăng ký hợp tác xã từ cơ quan nhà nước có thẩm quyền, thời hạn để cơ quan này ra thông báo vi phạm và quyết định thu hồi là 03 ngày làm việc kể từ ngày nhận được văn bản đề nghị thu hồi.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and supported by the top-ranked context."
+      }
+    },
+    {
+      "id": "q034",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Trong trường hợp tập đoàn đa quốc gia có thay đổi đơn vị hợp thành chịu trách nhiệm kê khai hoặc danh sách các đơn vị hợp thành, đơn vị hợp thành chịu trách nhiệm kê khai phải gửi lại thông báo tới cơ quan thuế chậm nhất là vào thời điểm nào?",
+      "retrieval_ms": 176.29,
+      "retrieved": [
+        {
+          "chunk_id": "e11dcb6f-a542-5467-bc62-0913377528de",
+          "citation": "[107/2023/QH15, Điều 6. Kê khai, nộp thuế và quản lý thuế, Khoản 3]",
+          "score": 0.8089
+        },
+        {
+          "chunk_id": "a0819c11-8869-54d2-95bf-652896a06f09",
+          "citation": "[236/2025/NĐ-CP, Điều 14. Thông báo đơn vị hợp thành chịu trách nhiệm kê khai và danh sách các đơn vị hợp thành thuộc đối tượng áp dụng Nghị quyết số 107/2023/QH15, Khoản 2]",
+          "score": 0.8016
+        },
+        {
+          "chunk_id": "3a6ae8c0-94fa-5c25-af0d-5b7df7782ffd",
+          "citation": "[236/2025/NĐ-CP, Điều 15. Đăng ký thuế, Khoản 8]",
+          "score": 0.7968
+        },
+        {
+          "chunk_id": "e06583f7-75dc-5152-84e5-a8e4b98fb48e",
+          "citation": "[236/2025/NĐ-CP, Điều 14. Thông báo đơn vị hợp thành chịu trách nhiệm kê khai và danh sách các đơn vị hợp thành thuộc đối tượng áp dụng Nghị quyết số 107/2023/QH15, Khoản 1]",
+          "score": 0.7726
+        },
+        {
+          "chunk_id": "f6d727f6-d454-5aa5-b13c-5c1a4ac01bd0",
+          "citation": "[107/2023/QH15, Điều 6. Kê khai, nộp thuế và quản lý thuế, Khoản 3]",
+          "score": 0.7511
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 73302.49,
+      "answer": "Dựa vào Ngữ cảnh pháp luật, đơn vị hợp thành chịu trách nhiệm kê khai phải gửi lại thông báo tới cơ quan thuế chậm nhất là ngày hết hạn nộp Tờ khai thông tin, Tờ khai thuế thu nhập doanh nghiệp bổ sung theo Quy định về thuế tối thiểu toàn cầu của năm tài chính báo cáo phát sinh thay đổi. \n\nTrích dẫn nguồn: [236/2025/NĐ-CP, Điều 14, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.5,
+        "reason": "The system answer is accurate and matches the reference, but the most relevant context is ranked second instead of first."
+      }
+    },
+    {
+      "id": "q035",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Khi xác định ngưỡng doanh thu hợp nhất 750 triệu EUR của tập đoàn đa quốc gia để áp dụng thuế tối thiểu toàn cầu, trường hợp năm tài chính có khoảng thời gian khác 12 tháng thì ngưỡng doanh thu được tính như thế nào?",
+      "retrieval_ms": 206.39,
+      "retrieved": [
+        {
+          "chunk_id": "c365c2cd-994d-5736-87cf-73d710ffdb7e",
+          "citation": "[236/2025/NĐ-CP, Điều 3. Người nộp thuế, Khoản 2]",
+          "score": 0.7555
+        },
+        {
+          "chunk_id": "76d9d854-5c5c-5983-b802-48a706af56a9",
+          "citation": "[236/2025/NĐ-CP, Điều 25. Trách nhiệm thi hành, Khoản 7]",
+          "score": 0.7448
+        },
+        {
+          "chunk_id": "e5e59ce7-b7e0-500c-be0e-ea9624a7725f",
+          "citation": "[236/2025/NĐ-CP, Điều 3. Người nộp thuế, Khoản 2]",
+          "score": 0.7192
+        },
+        {
+          "chunk_id": "0660ee88-2537-5628-b8a7-d4bac8dddd66",
+          "citation": "[236/2025/NĐ-CP, Điều 3. Người nộp thuế, Khoản 2]",
+          "score": 0.6918
+        },
+        {
+          "chunk_id": "1a503b83-909e-52e9-b3de-1ef4949e530e",
+          "citation": "[236/2025/NĐ-CP, Điều 9. Giảm trừ trách nhiệm trong giai đoạn đầu thực hiện hoạt động đầu tư quốc tế, Khoản 2]",
+          "score": 0.6907
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 13482.0,
+      "answer": "Theo quy định tại điểm a khoản 2 Điều 3 Nghị định 236/2025/NĐ-CP, khi xác định ngưỡng doanh thu hợp nhất 750 triệu EUR của tập đoàn đa quốc gia và năm tài chính có khoảng thời gian khác 12 tháng, ngưỡng doanh thu sẽ được xác định tương ứng với số ngày của năm tài chính đó chia cho 365 ngày. [236/2025/NĐ-CP, Điều 3, Khoản 2, Điểm a]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully faithful answer supported by the top retrieved context."
+      }
+    },
+    {
+      "id": "q036",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Việc quản lý người quản lý doanh nghiệp, Kiểm soát viên và người đại diện phần vốn nhà nước phải tuân thủ nguyên tắc theo quy định của pháp luật nào?",
+      "retrieval_ms": 395.44,
+      "retrieved": [
+        {
+          "chunk_id": "635da4ea-f281-5259-a259-55ab216b259b",
+          "citation": "[159/2020/NĐ-CP, Điều 4. Nguyên tắc quản lý người quản lý doanh nghiệp, Kiểm soát viên, người đại diện phần vốn nhà nước, Khoản 1]",
+          "score": 0.7978
+        },
+        {
+          "chunk_id": "55b7a5c4-2614-533d-afaa-0022cdedbc37",
+          "citation": "[159/2020/NĐ-CP, Điều 4. Nguyên tắc quản lý người quản lý doanh nghiệp, Kiểm soát viên, người đại diện phần vốn nhà nước, Khoản 2]",
+          "score": 0.7943
+        },
+        {
+          "chunk_id": "1eea6ebb-35c4-5a18-963d-9c729c97fb5e",
+          "citation": "[159/2020/NĐ-CP, Điều 4. Nguyên tắc quản lý người quản lý doanh nghiệp, Kiểm soát viên, người đại diện phần vốn nhà nước, Khoản 5]",
+          "score": 0.7808
+        },
+        {
+          "chunk_id": "4b18e890-3e14-503d-9e80-98f5f02fe79f",
+          "citation": "[159/2020/NĐ-CP, Điều 4. Nguyên tắc quản lý người quản lý doanh nghiệp, Kiểm soát viên, người đại diện phần vốn nhà nước, Khoản 3]",
+          "score": 0.7768
+        },
+        {
+          "chunk_id": "b6a79cc3-a0ea-5a51-a5e5-3f101d40efe5",
+          "citation": "[159/2020/NĐ-CP, Điều 4. Nguyên tắc quản lý người quản lý doanh nghiệp, Kiểm soát viên, người đại diện phần vốn nhà nước, Khoản 4]",
+          "score": 0.7532
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 13152.39,
+      "answer": "Việc quản lý người quản lý doanh nghiệp, Kiểm soát viên và người đại diện phần vốn nhà nước phải tuân thủ nguyên tắc theo quy định của pháp luật về doanh nghiệp và pháp luật có liên quan. [159/2020/NĐ-CP, Điều 4, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.8,
+        "reason": "The system provides an accurate, faithful answer supported by the contexts, though the exact target context is at the second rank."
+      }
+    },
+    {
+      "id": "q037",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Doanh nghiệp nhà nước căn cứ vào những yếu tố nào để phê duyệt kế hoạch 05 năm cơ cấu lại vốn tại doanh nghiệp có vốn của doanh nghiệp nhà nước?",
+      "retrieval_ms": 484.85,
+      "retrieved": [
+        {
+          "chunk_id": "d913e764-6c74-5a4b-a135-6b1360df933f",
+          "citation": "[57/2026/NĐ-CP, Điều 101. Trách nhiệm thi hành, Khoản 3]",
+          "score": 0.7554
+        },
+        {
+          "chunk_id": "2a841bd3-0234-5377-bfbb-d6a2abe07678",
+          "citation": "[57/2026/NĐ-CP, Điều 101. Trách nhiệm thi hành, Khoản 1]",
+          "score": 0.7279
+        },
+        {
+          "chunk_id": "1b03089c-9b0f-5135-9035-f28598c7caff",
+          "citation": "[57/2026/NĐ-CP, Điều 33. Giá trị lợi thế kinh doanh của doanh nghiệp, Khoản 2]",
+          "score": 0.6875
+        },
+        {
+          "chunk_id": "407b0dd9-0281-5f57-b725-24f1f4b5c6d6",
+          "citation": "[57/2026/NĐ-CP, Điều 101. Trách nhiệm thi hành, Khoản 1]",
+          "score": 0.6822
+        },
+        {
+          "chunk_id": "1c1bd6d0-72f3-5f8c-ae51-ef02bd70ced8",
+          "citation": "[05/2022/TT-BTC, Điều 27. Hiệu lực thi hành, Khoản 3]",
+          "score": 0.6821
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 9955.47,
+      "answer": "Doanh nghiệp nhà nước căn cứ vào tiêu chí phân loại doanh nghiệp nhà nước, doanh nghiệp có vốn nhà nước, mục tiêu, nhiệm vụ phát triển kinh tế - xã hội trong từng thời kỳ để phê duyệt kế hoạch 05 năm cơ cấu lại vốn tại doanh nghiệp có vốn của doanh nghiệp nhà nước. [57/2026/NĐ-CP, Điều 101, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and correctly utilizes the top retrieved context."
+      }
+    },
+    {
+      "id": "q038",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Trong thời hạn bao lâu kể từ ngày được cấp Giấy chứng nhận dự án đầu tư sản xuất sản phẩm công nghệ cao mà dự án không hoạt động thì thuộc trường hợp bị xem xét xử lý/thu hồi Giấy chứng nhận?",
+      "retrieval_ms": 486.87,
+      "retrieved": [
+        {
+          "chunk_id": "8288da88-96de-5a4d-815b-df55d05bdaba",
+          "citation": "[182/2024/NĐ-CP, Điều 17. Dự án đầu tư sản xuất sản phẩm công nghệ cao, Khoản 2]",
+          "score": 0.799
+        },
+        {
+          "chunk_id": "c92e1856-49b8-5862-9c0e-6c074734bd4f",
+          "citation": "[182/2024/NĐ-CP, Điều 17. Dự án đầu tư sản xuất sản phẩm công nghệ cao, Khoản 2]",
+          "score": 0.7817
+        },
+        {
+          "chunk_id": "295521ec-2682-5f12-b37c-55d4f1988fe9",
+          "citation": "[182/2024/NĐ-CP, Điều 17. Dự án đầu tư sản xuất sản phẩm công nghệ cao, Khoản 4]",
+          "score": 0.7239
+        },
+        {
+          "chunk_id": "4c17a12c-1848-55ae-ab27-4dd0ed4168b4",
+          "citation": "[10/2021/TT-BKHCN, Điều 8. Thu hồi Giấy chứng nhận doanh nghiệp khoa học và công nghệ, Khoản 2]",
+          "score": 0.7214
+        },
+        {
+          "chunk_id": "4ec4e197-a9ce-5771-adc8-be0049e8796d",
+          "citation": "[182/2024/NĐ-CP, Điều 17. Dự án đầu tư sản xuất sản phẩm công nghệ cao, Khoản 3]",
+          "score": 0.7167
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 8348.01,
+      "answer": "Theo quy định tại [182/2024/NĐ-CP, Điều 17, Khoản 2], trong thời hạn 12 tháng kể từ ngày được cấp Giấy chứng nhận mà dự án không hoạt động, dự án sẽ thuộc trường hợp bị xem xét xử lý/thu hồi Giấy chứng nhận.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided an accurate, fully faithful answer based on the highly relevant retrieved context at the top position."
+      }
+    },
+    {
+      "id": "q039",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Hồ sơ đề nghị Ngân hàng Nhà nước chấp thuận thay đổi địa điểm đặt trụ sở chính của tổ chức tín dụng là hợp tác xã bao gồm những giấy tờ gì?",
+      "retrieval_ms": 376.53,
+      "retrieved": [
+        {
+          "chunk_id": "42f70092-8422-5e60-af55-b6030cfaf7e8",
+          "citation": "[28/2024/TT-NHNN, Điều 6. Thay đổi địa điểm đặt trụ sở chính, Khoản 1]",
+          "score": 0.8119
+        },
+        {
+          "chunk_id": "87ecb5b2-a88a-5481-a1d1-318559b7e543",
+          "citation": "[22/2022/TT-NHNN, Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2018/TT-NHNN, Khoản 4]",
+          "score": 0.79
+        },
+        {
+          "chunk_id": "f9fb589f-de21-5d17-b1e4-f3339e3e0535",
+          "citation": "[28/2024/TT-NHNN, Điều 6. Thay đổi địa điểm đặt trụ sở chính, Khoản 2]",
+          "score": 0.7884
+        },
+        {
+          "chunk_id": "04a6e7dc-378c-5b40-b020-3c2c086e7434",
+          "citation": "[28/2024/TT-NHNN, Điều 6. Thay đổi địa điểm đặt trụ sở chính, Khoản 5]",
+          "score": 0.785
+        },
+        {
+          "chunk_id": "2905716d-65ff-5810-b4f3-373442515364",
+          "citation": "[28/2024/TT-NHNN, Điều 20. Tổ chức thực hiện, Khoản 3]",
+          "score": 0.7842
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 20196.97,
+      "answer": "Hồ sơ đề nghị Ngân hàng Nhà nước chấp thuận thay đổi địa điểm đặt trụ sở chính của tổ chức tín dụng là hợp tác xã bao gồm:\n\n- Văn bản đề nghị chấp thuận thay đổi địa điểm đặt trụ sở chính theo mẫu tại Phụ lục số 02 ban hành kèm theo Thông tư này [28/2024/TT-NHNN, Điều 6, Khoản 1, Điểm a];\n- Nghị quyết của Đại hội thành viên thông qua việc thay đổi địa điểm đặt trụ sở chính [28/2024/TT-NHNN, Điều 6, Khoản 1, Điểm b];\n- Văn bản, tài liệu chứng minh tổ chức tín dụng là hợp tác xã có quyền sử dụng hoặc sở hữu hợp pháp trụ sở tại địa điểm mới [28/2024/TT-NHNN, Điều 6, Khoản 1, Điểm c].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and directly supported by the top retrieved context."
+      }
+    },
+    {
+      "id": "q040",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Cổ đông nắm giữ cổ phần bị thu hồi phải chịu trách nhiệm đối với nghĩa vụ tài chính của Công ty phát sinh vào thời điểm nào?",
+      "retrieval_ms": 462.68,
+      "retrieved": [
+        {
+          "chunk_id": "ccc82fe5-c994-5e64-b175-26a1119cadb2",
+          "citation": "[116/2020/TT-BTC, Điều 10. Thu hồi cổ phần (đối với trường hợp khi đăng ký thành lập doanh nghiệp), Khoản 5]",
+          "score": 0.7199
+        },
+        {
+          "chunk_id": "5fba25d7-47f1-57d3-b526-97916b9fa3fe",
+          "citation": "[59/2020/QH14, Điều 136. Thu hồi tiền thanh toán cổ phần được mua lại hoặc cổ tức]",
+          "score": 0.6801
+        },
+        {
+          "chunk_id": "0cab89d5-72f1-5e6b-a4c7-dd2b781a185d",
+          "citation": "[99/2020/TT-BTC, Điều 24. Thu hồi tiền thanh toán cổ phần mua lại hoặc cổ tức]",
+          "score": 0.6797
+        },
+        {
+          "chunk_id": "ed12cb2d-2130-5a4d-9b03-64d46b7344a2",
+          "citation": "[99/2020/TT-BTC, Điều 20. Điều kiệu thanh toán và xử lý các cổ phần được mua lại, Khoản 3]",
+          "score": 0.678
+        },
+        {
+          "chunk_id": "e0393db9-b1d4-5d86-900b-d7b990893f7b",
+          "citation": "[116/2020/TT-BTC, Điều 10. Thu hồi cổ phần (đối với trường hợp khi đăng ký thành lập doanh nghiệp), Khoản 1]",
+          "score": 0.67
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 7721.34,
+      "answer": "Cổ đông nắm giữ cổ phần bị thu hồi phải chịu trách nhiệm tương ứng với tổng mệnh giá cổ phần đã đăng ký mua đối với nghĩa vụ tài chính của Công ty phát sinh vào thời điểm thu hồi theo quyết định của Hội đồng quản trị kể từ ngày thu hồi cho đến ngày thực hiện thanh toán. [116/2020/TT-BTC, Điều 10, Khoản 5]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, relevant, and directly supported by the top retrieved context."
+      }
+    },
+    {
+      "id": "q041",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Tiêu chí và cơ sở xác định dịch vụ có ứng dụng kết quả khoa học và công nghệ trong lĩnh vực công nghệ thông tin là dịch vụ mới do cơ quan nào quy định?",
+      "retrieval_ms": 482.97,
+      "retrieved": [
+        {
+          "chunk_id": "358fe8bc-1c09-5af6-9eb6-ed4b3b94e017",
+          "citation": "[10/2021/TT-BKHCN, Điều 10. Tiêu chí, thẩm quyền xác định dịch vụ mới có ứng dụng kết quả khoa học và công nghệ trong lĩnh vực công nghệ thông tin, Khoản 1]",
+          "score": 0.8239
+        },
+        {
+          "chunk_id": "ab876dea-81c1-58af-98e1-0fd1db7fee03",
+          "citation": "[10/2021/TT-BKHCN, Điều 10. Tiêu chí, thẩm quyền xác định dịch vụ mới có ứng dụng kết quả khoa học và công nghệ trong lĩnh vực công nghệ thông tin, Khoản 2]",
+          "score": 0.8108
+        },
+        {
+          "chunk_id": "5382a1ab-ce60-5748-b903-a5d7fce84f18",
+          "citation": "[10/2021/TT-BKHCN, Điều 10. Tiêu chí, thẩm quyền xác định dịch vụ mới có ứng dụng kết quả khoa học và công nghệ trong lĩnh vực công nghệ thông tin, Khoản 1]",
+          "score": 0.8005
+        },
+        {
+          "chunk_id": "13e849c6-7284-5a71-8162-93d530f9324a",
+          "citation": "[10/2021/TT-BKHCN, Điều 1. Phạm vi điều chỉnh, Khoản 5]",
+          "score": 0.7494
+        },
+        {
+          "chunk_id": "fbf2cc84-e97b-5705-b366-762bd1eebef2",
+          "citation": "[03/2021/TT-BTC, Điều 2. Điều kiện áp dụng, Khoản 3]",
+          "score": 0.7391
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.2,
+        "ndcg@5": 0.38685280723454163
+      },
+      "e2e_ms": 11549.01,
+      "answer": "Tiêu chí và cơ sở xác định dịch vụ có ứng dụng kết quả khoa học và công nghệ trong lĩnh vực công nghệ thông tin là dịch vụ mới do Bộ Khoa học và Công nghệ quy định.\n\nTrích dẫn nguồn: [10/2021/TT-BKHCN, Điều 10, Khoản 1; Điều 10, Khoản 2; Điều 1, Khoản 5; Điều 2, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.8,
+        "reason": "The system provided an accurate and faithful answer based on the reference and retrieved contexts."
+      }
+    },
+    {
+      "id": "q042",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Địa điểm công bố thông tin về việc bán đấu giá cổ phần giữa các nhà đầu tư chiến lược khi cổ phần hóa bao gồm những cơ quan và đơn vị nào?",
+      "retrieval_ms": 454.05,
+      "retrieved": [
+        {
+          "chunk_id": "50e0f8f0-60ee-5390-a417-10dd734ece0e",
+          "citation": "[32/2021/TT-BTC, Điều 8. Công bố thông tin về việc bán đấu giá cổ phần giữa các nhà đầu tư chiến lược, Khoản 2]",
+          "score": 0.7895
+        },
+        {
+          "chunk_id": "68bf7db7-de28-51fe-b113-d34f1140baaf",
+          "citation": "[32/2021/TT-BTC, Điều 8. Công bố thông tin về việc bán đấu giá cổ phần giữa các nhà đầu tư chiến lược, Khoản 2]",
+          "score": 0.7744
+        },
+        {
+          "chunk_id": "cc09ac6f-fc0b-5f75-8340-6af5ed17cfec",
+          "citation": "[32/2021/TT-BTC, Điều 9. Công bố thông tin, Khoản 2]",
+          "score": 0.7264
+        },
+        {
+          "chunk_id": "2872978e-ef28-5593-ba7d-03f5647096c4",
+          "citation": "[32/2021/TT-BTC, Điều 8. Công bố thông tin về việc bán đấu giá cổ phần giữa các nhà đầu tư chiến lược, Khoản 1]",
+          "score": 0.7243
+        },
+        {
+          "chunk_id": "081367ff-6c09-59dd-a0c4-3df56776db00",
+          "citation": "[32/2021/TT-BTC, Điều 9. Bán đấu giá giữa các nhà đầu tư chiến lược, Khoản 1]",
+          "score": 0.707
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 16115.41,
+      "answer": "Theo quy định tại Điều 8, Khoản 2 của Thông tư 32/2021/TT-BTC, địa điểm công bố thông tin về việc bán đấu giá cổ phần giữa các nhà đầu tư chiến lược bao gồm:\n\n- Sở giao dịch chứng khoán: [32/2021/TT-BTC, Điều 8, Khoản 2]\n- Cơ quan đại diện chủ sở hữu: [32/2021/TT-BTC, Điều 8, Khoản 2]\n- Doanh nghiệp cổ phần hóa: [32/2021/TT-BTC, Điều 8, Khoản 2]\n- Cổng thông tin điện tử Chính phủ: [32/2021/TT-BTC, Điều 8, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9,
+        "context_precision": 0.8,
+        "reason": "The system answer is faithful and mostly relevant, but slightly missed the minor detail regarding other websites from the gold standard."
+      }
+    },
+    {
+      "id": "q043",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Trong trường hợp doanh nghiệp cổ phần hóa có khối lượng cổ phần bán ra với tổng mệnh giá dưới bao nhiêu thì cơ quan đại diện chủ sở hữu có thể xem xét, quyết định tổ chức đấu giá tại tổ chức trung gian?",
+      "retrieval_ms": 543.47,
+      "retrieved": [
+        {
+          "chunk_id": "aab71c0d-1c78-5447-9cc9-2b7f2facd990",
+          "citation": "[57/2026/NĐ-CP, Điều 36. Phương thức đấu giá công khai, Khoản 2]",
+          "score": 0.7412
+        },
+        {
+          "chunk_id": "0f196239-c723-5c0f-b905-721be210789d",
+          "citation": "[32/2021/TT-BTC, Điều 6. Phương thức đấu giá công khai ra công chúng, Khoản 2]",
+          "score": 0.734
+        },
+        {
+          "chunk_id": "b23c5c28-bbc8-5ac6-8c93-beecd6864c3c",
+          "citation": "[05/2022/TT-BTC, Điều 8. Đối tượng tham gia đấu giá và các quy định liên quan, Khoản 3]",
+          "score": 0.7062
+        },
+        {
+          "chunk_id": "016aa329-d9aa-5d2e-bb9c-a4abb725cd41",
+          "citation": "[57/2026/NĐ-CP, Điều 80. Phương thức thực hiện chuyển nhượng vốn nhà nước tại công ty cổ phần và công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 3]",
+          "score": 0.7054
+        },
+        {
+          "chunk_id": "13edda4f-b0e3-5cd5-b884-9254cfa652a6",
+          "citation": "[32/2021/TT-BTC, Điều 16. Thực hiện đấu giá, Khoản 1]",
+          "score": 0.7036
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 14402.83,
+      "answer": "Trong trường hợp doanh nghiệp cổ phần hóa có khối lượng cổ phần bán ra có tổng mệnh giá dưới 10 tỷ đồng, cơ quan đại diện chủ sở hữu có thể xem xét, quyết định tổ chức đấu giá tại tổ chức trung gian. \n\nTrích dẫn nguồn:\n- [57/2026/NĐ-CP, Điều 36, Khoản 2]\n- [32/2021/TT-BTC, Điều 6, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is accurate, fully answers the question based on context, and uses highly relevant retrieved chunks."
+      }
+    },
+    {
+      "id": "q044",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Báo cáo tài chính, sổ sách kế toán và các tài liệu liên quan đến quỹ đầu tư chứng khoán phải được công ty quản lý quỹ và ngân hàng giám sát lưu trữ trong thời gian bao lâu?",
+      "retrieval_ms": 429.17,
+      "retrieved": [
+        {
+          "chunk_id": "ef1b295f-8f3f-591b-87bc-8e36b807b7dc",
+          "citation": "[99/2020/TT-BTC, Điều 30. Lưu trữ hồ sơ, tài liệu, thông tin, Khoản 4]",
+          "score": 0.8049
+        },
+        {
+          "chunk_id": "23c9d9cd-9c10-5c6b-a598-8b21e6f68b8a",
+          "citation": "[99/2020/TT-BTC, Điều 30. Lưu trữ hồ sơ, tài liệu, thông tin, Khoản 3]",
+          "score": 0.7879
+        },
+        {
+          "chunk_id": "f27e68ca-6425-5184-a3b3-811abb9a388d",
+          "citation": "[99/2020/TT-BTC, Điều 30. Lưu trữ hồ sơ, tài liệu, thông tin, Khoản 2]",
+          "score": 0.7829
+        },
+        {
+          "chunk_id": "facf6094-6a4f-5f1e-9cf2-13d91d23bac8",
+          "citation": "[99/2020/TT-BTC, Điều 30. Lưu trữ hồ sơ, tài liệu, thông tin, Khoản 2]",
+          "score": 0.7821
+        },
+        {
+          "chunk_id": "29e0a790-976d-53af-b443-1bb3f118a17b",
+          "citation": "[99/2020/TT-BTC, Điều 30. Lưu trữ hồ sơ, tài liệu, thông tin, Khoản 1]",
+          "score": 0.7617
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "e2e_ms": 12961.1,
+      "answer": "Theo quy định tại Khoản 4 Điều 30 của Thông tư 99/2020/TT-BTC, báo cáo tài chính, sổ sách kế toán và các tài liệu liên quan đến quỹ đầu tư chứng khoán phải được công ty quản lý quỹ và ngân hàng giám sát lưu trữ trong thời hạn 10 năm. [99/2020/TT-BTC, Điều 30, Khoản 4]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.33,
+        "context_precision": 0.2,
+        "reason": "The system used incorrect context and provided a wrong answer compared to the reference."
+      }
+    },
+    {
+      "id": "q045",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Người có chức vụ, quyền hạn trong lĩnh vực quy hoạch thuộc Bộ Xây dựng sau khi thôi chức vụ không được thành lập hoặc giữ chức danh quản lý doanh nghiệp, hợp tác xã trong lĩnh vực quản lý nhà nước nào?",
+      "retrieval_ms": 399.88,
+      "retrieved": [
+        {
+          "chunk_id": "17c96e7e-0fe2-5008-abca-7a0c62961a76",
+          "citation": "[57/2025/TT-BXD, Điều 4. Danh mục các lĩnh vực người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã sau khi thôi chức vụ, Khoản 1]",
+          "score": 0.794
+        },
+        {
+          "chunk_id": "0b7f43ab-05d0-5a61-a55d-4a002786ccd4",
+          "citation": "[57/2025/TT-BXD, Điều 4. Danh mục các lĩnh vực người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã sau khi thôi chức vụ, Khoản 9]",
+          "score": 0.7741
+        },
+        {
+          "chunk_id": "96258c14-f405-52d8-bf5d-5593a008b64b",
+          "citation": "[57/2025/TT-BXD, Điều 4. Danh mục các lĩnh vực người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã sau khi thôi chức vụ, Khoản 2]",
+          "score": 0.7737
+        },
+        {
+          "chunk_id": "c3c9aed7-bebc-529c-8c7c-a4171705ff09",
+          "citation": "[57/2025/TT-BXD, Điều 4. Danh mục các lĩnh vực người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã sau khi thôi chức vụ, Khoản 4]",
+          "score": 0.7726
+        },
+        {
+          "chunk_id": "f02b5ed0-578e-5331-ac75-4b21321b2937",
+          "citation": "[57/2025/TT-BXD, Điều 4. Danh mục các lĩnh vực người có chức vụ, quyền hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã sau khi thôi chức vụ, Khoản 12]",
+          "score": 0.7722
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 12873.64,
+      "answer": "Theo quy định tại [57/2025/TT-BXD, Điều 4, Khoản 1], người có chức vụ, quyền hạn trong lĩnh vực quy hoạch thuộc Bộ Xây dựng sau khi thôi chức vụ không được thành lập hoặc giữ chức danh quản lý doanh nghiệp, hợp tác xã trong lĩnh vực quản lý nhà nước về lĩnh vực quy hoạch đô thị và nông thôn, kiến trúc.",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The response is accurate, fully relevant, and the most pertinent context is correctly ranked first."
+      }
+    },
+    {
+      "id": "q046",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Luật Hợp tác xã 2023 điều chỉnh những đối tượng và nội dung chính nào?",
+      "retrieval_ms": 445.23,
+      "retrieved": [
+        {
+          "chunk_id": "967696ac-ff76-57aa-9936-791530cf76b6",
+          "citation": "[17/2023/QH15, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6771
+        },
+        {
+          "chunk_id": "c97789de-aa91-501f-84ed-fc1550657ce1",
+          "citation": "[17/2023/QH15, Điều 114. Điều khoản thi hành]",
+          "score": 0.6612
+        },
+        {
+          "chunk_id": "731897d6-943d-56ab-ac83-4208af492908",
+          "citation": "[17/2023/QH15, Điều 115. Quy định chuyển tiếp, Khoản 4]",
+          "score": 0.6559
+        },
+        {
+          "chunk_id": "ab71c9d5-6616-5535-9fd7-94a555c93d4e",
+          "citation": "[113/2024/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6486
+        },
+        {
+          "chunk_id": "74258ab2-e497-56a6-8c44-1111255e325e",
+          "citation": "[17/2023/QH15, Điều 115. Quy định chuyển tiếp, Khoản 5]",
+          "score": 0.6391
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 16112.53,
+      "answer": "Luật Hợp tác xã 2023 (17/2023/QH15) điều chỉnh những đối tượng và nội dung chính như sau:\n\n1. Thành lập, tổ chức quản lý, tổ chức lại, giải thể, phá sản và hoạt động có liên quan của tổ hợp tác, hợp tác xã, liên hiệp hợp tác xã. [17/2023/QH15, Điều 1, Khoản 1]\n\n2. Chính sách của Nhà nước về phát triển tổ hợp tác, hợp tác xã, liên hiệp hợp tác xã. [17/2023/QH15, Điều 1, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful, highly relevant, and the most relevant context is correctly ranked first."
+      }
+    },
+    {
+      "id": "q047",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Quy định về đăng ký doanh nghiệp và hộ kinh doanh năm 2025 điều chỉnh những nội dung chính nào?",
+      "retrieval_ms": 480.35,
+      "retrieved": [
+        {
+          "chunk_id": "445eb406-07cf-5edd-a28e-b30d64bbdf63",
+          "citation": "[168/2025/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.7135
+        },
+        {
+          "chunk_id": "0ac9fd96-014b-5e92-9a02-a1645d4d6ca8",
+          "citation": "[02/2023/TT-BKHĐT, Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 01/2021/TT-BKHĐT ngày 16 tháng 3 năm 2021 hướng dẫn về đăng ký doanh nghiệp, Khoản 2]",
+          "score": 0.6969
+        },
+        {
+          "chunk_id": "063788fd-9730-5b78-874e-b0539c4731da",
+          "citation": "[76/2025/QH15, Điều 1. Sửa đổi, bổ sung Luật Doanh nghiệp, Khoản 25]",
+          "score": 0.6943
+        },
+        {
+          "chunk_id": "bcf1ccc8-d876-5368-afb3-eb636b8dfa62",
+          "citation": "[02/2023/TT-BKHĐT, Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 01/2021/TT-BKHĐT ngày 16 tháng 3 năm 2021 hướng dẫn về đăng ký doanh nghiệp, Khoản 1]",
+          "score": 0.6828
+        },
+        {
+          "chunk_id": "5a042709-8598-5b1d-8482-15420ba8ab5a",
+          "citation": "[01/2021/NĐ-CP, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6781
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 24266.79,
+      "answer": "Quy định về đăng ký doanh nghiệp và hộ kinh doanh năm 2025 trong Nghị định 168/2025/NĐ-CP điều chỉnh các nội dung chính sau:\n\n1. Hồ sơ, trình tự, thủ tục đăng ký doanh nghiệp.\n2. Đăng ký và hoạt động của hộ kinh doanh.\n3. Liên thông thủ tục đăng ký doanh nghiệp, đăng ký hộ kinh doanh.\n4. Đăng ký doanh nghiệp, đăng ký hộ kinh doanh qua mạng thông tin điện tử.\n5. Cung cấp thông tin đăng ký doanh nghiệp, đăng ký hộ kinh doanh.\n6. Khai thác và chia sẻ thông tin doanh nghiệp.\n7. Quy định về cơ quan đăng ký kinh doanh đối với doanh nghiệp, hộ kinh doanh.\n8. Quản lý nhà nước về đăng ký doanh nghiệp, đăng ký hộ kinh doanh.\n\nTrích dẫn từ Nghị định 168/2025/NĐ-CP, Điều 1, Khoản 1: [168/2025/NĐ-CP, Điều 1, Khoản 1].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully faithful to the context, highly relevant, and leverages the top-ranked context accurately."
+      }
+    },
+    {
+      "id": "q048",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Việc thực hiện phương pháp tài sản trong thẩm định giá doanh nghiệp bao gồm những nội dung gì?",
+      "retrieval_ms": 430.2,
+      "retrieved": [
+        {
+          "chunk_id": "990e78bd-ae8c-5837-b834-6b0429ba1d83",
+          "citation": "[36/2024/TT-BTC, Điều 14. Phương pháp tài sản, Khoản 1]",
+          "score": 0.7673
+        },
+        {
+          "chunk_id": "8486a081-42d6-55a0-bebf-41adbdb3a59e",
+          "citation": "[36/2024/TT-BTC, Điều 14. Phương pháp tài sản, Khoản 3]",
+          "score": 0.765
+        },
+        {
+          "chunk_id": "46a6e3a4-69d9-52e3-acd6-4085a6824dec",
+          "citation": "[36/2024/TT-BTC, Điều 14. Phương pháp tài sản, Khoản 2]",
+          "score": 0.7374
+        },
+        {
+          "chunk_id": "5c128228-f0df-5d8b-92f6-c1081c3fa00b",
+          "citation": "[57/2026/NĐ-CP, Điều 29. Giá trị doanh nghiệp cổ phần hóa theo phương pháp tài sản, Khoản 3]",
+          "score": 0.7101
+        },
+        {
+          "chunk_id": "11d472cb-0c47-50aa-ab21-857f5b9521a1",
+          "citation": "[36/2024/TT-BTC, Điều 7. Các cách tiếp cận và phương pháp thẩm định giá doanh nghiệp, Khoản 2]",
+          "score": 0.7069
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 10937.93,
+      "answer": "Việc thực hiện phương pháp tài sản trong thẩm định giá doanh nghiệp bao gồm:\n\n1. Ước tính tổng giá trị các tài sản hữu hình và tài sản tài chính của doanh nghiệp cần thẩm định giá [36/2024/TT-BTC, Điều 14, Khoản 3a].\n2. Ước tính tổng giá trị các tài sản vô hình của doanh nghiệp cần thẩm định giá [36/2024/TT-BTC, Điều 14, Khoản 3b].\n3. Ước tính giá trị vốn chủ sở hữu của doanh nghiệp cần thẩm định giá [36/2024/TT-BTC, Điều 14, Khoản 3c].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.75,
+        "reason": "The system response is fully faithful and relevant, but the context precision is slightly lower because the most relevant context chunk appeared second instead of first."
+      }
+    },
+    {
+      "id": "q049",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Khi chuyển nhượng vốn nhà nước hoặc vốn của doanh nghiệp 100% vốn nhà nước, tổ chức đấu giá có trách nhiệm ban hành quy chế đấu giá cổ phần, phần vốn góp sau khi có ý kiến thống nhất của ai?",
+      "retrieval_ms": 521.89,
+      "retrieved": [
+        {
+          "chunk_id": "396f4d80-3dfd-53d3-943f-c924d033d81e",
+          "citation": "[57/2026/NĐ-CP, Điều 80. Phương thức thực hiện chuyển nhượng vốn nhà nước tại công ty cổ phần và công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 3]",
+          "score": 0.7968
+        },
+        {
+          "chunk_id": "13f36aa4-7503-526e-96e2-654f72fdcbcc",
+          "citation": "[05/2022/TT-BTC, Điều 2. Một số từ ngữ áp dụng tại Quy chế này theo quy định sau, Khoản 7]",
+          "score": 0.7563
+        },
+        {
+          "chunk_id": "7023eb32-9945-59bd-a79d-52c10f7bb3c4",
+          "citation": "[57/2026/NĐ-CP, Điều 79. Chuyển nhượng vốn nhà nước đầu tư tại công ty cổ phần, công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 1]",
+          "score": 0.7539
+        },
+        {
+          "chunk_id": "3dd7d4fb-138c-5bee-94f1-662fcf5f4b9f",
+          "citation": "[36/2021/TT-BTC, Điều 3. Chuyển nhượng vốn, quyền mua cổ phần, quyền góp vốn đầu tư của Nhà nước và doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ, Khoản 5]",
+          "score": 0.7531
+        },
+        {
+          "chunk_id": "016aa329-d9aa-5d2e-bb9c-a4abb725cd41",
+          "citation": "[57/2026/NĐ-CP, Điều 80. Phương thức thực hiện chuyển nhượng vốn nhà nước tại công ty cổ phần và công ty trách nhiệm hữu hạn hai thành viên trở lên, Khoản 3]",
+          "score": 0.7475
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.25,
+        "ndcg@5": 0.43067655807339306
+      },
+      "e2e_ms": 7641.74,
+      "answer": "Tổ chức đấu giá có trách nhiệm ban hành quy chế đấu giá cổ phần, phần vốn góp sau khi có ý kiến thống nhất của cơ quan đại diện chủ sở hữu. [57/2026/NĐ-CP, Điều 80, Khoản 3]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system response is fully accurate, directly answers the question based on the retrieved context, and the most relevant context is ranked first."
+      }
+    },
+    {
+      "id": "q050",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Tại tỉnh Vĩnh Long giai đoạn 2026-2030, đối tượng nào được hỗ trợ kinh phí đầu tư phát triển kết cấu hạ tầng, trang thiết bị trong khu vực kinh tế tập thể?",
+      "retrieval_ms": 456.98,
+      "retrieved": [
+        {
+          "chunk_id": "ef8dd088-4a33-55ff-bc6f-f5e98545ba30",
+          "citation": "[36/2025/NQ-HĐND, Điều 1. Phạm vi điều chỉnh, đối tượng áp dụng]",
+          "score": 0.7255
+        },
+        {
+          "chunk_id": "f715ac1b-9c01-5b18-af5a-119627d941a8",
+          "citation": "[04/2023/NQ-HĐND, Điều 1. Quy định một số chính sách hỗ trợ phát triển kinh tế tập thể trên địa bàn tỉnh Vĩnh Phúc đến năm 2025, Khoản 3]",
+          "score": 0.7041
+        },
+        {
+          "chunk_id": "2f1e1d18-7daa-5cf7-8087-8016df212bae",
+          "citation": "[36/2025/NQ-HĐND, Điều 3. Mức kinh phí hỗ trợ đối với tổ hợp tác, hợp tác xã, liên hiệp hợp tác xã, Khoản 5]",
+          "score": 0.6951
+        },
+        {
+          "chunk_id": "da794b75-029f-5737-b246-47fa8993214c",
+          "citation": "[04/2023/NQ-HĐND, Điều 1. Quy định một số chính sách hỗ trợ phát triển kinh tế tập thể trên địa bàn tỉnh Vĩnh Phúc đến năm 2025, Khoản 3]",
+          "score": 0.6931
+        },
+        {
+          "chunk_id": "1fbf2aa5-0aa6-5d26-a3f2-5db65da3f340",
+          "citation": "[36/2025/NQ-HĐND, Điều 2. Nguyên tắc hỗ trợ, Khoản 2]",
+          "score": 0.6861
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.3333333333333333,
+        "ndcg@5": 0.5
+      },
+      "e2e_ms": 11691.12,
+      "answer": "Theo Nghị quyết 36/2025/NQ-HĐND về Quy định mức kinh phí hỗ trợ các tổ chức kinh tế tập thể trên địa bàn tỉnh Vĩnh Long giai đoạn 2026-2030, đối tượng được hỗ trợ kinh phí đầu tư phát triển kết cấu hạ tầng, trang thiết bị trong khu vực kinh tế tập thể là tổ hợp tác, hợp tác xã, liên hiệp hợp tác xã. [36/2025/NQ-HĐND, Điều 3, Khoản 5]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.6,
+        "reason": "The response is fully truthful and relevant, but the context precision is slightly lower as the exact direct answer appears at the third retrieved chunk."
+      }
+    },
+    {
+      "id": "q051",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Nghị quyết 07/2020/NQ-HĐND của tỉnh Bình Định ban hành nhằm thực hiện Đề án đến năm nào trên cơ sở quyết định của Thủ tướng Chính phủ nào?",
+      "retrieval_ms": 614.02,
+      "retrieved": [
+        {
+          "chunk_id": "2a583591-2965-5ddf-b386-bf75ca4bd0a4",
+          "citation": "[07/2020/NQ-HĐND, Điều 3. Thường trực Hội đồng nhân dân tỉnh, các Ban của Hội đồng nhân dân tỉnh, Tổ đại biểu Hội đồng nhân dân tỉnh và đại biểu Hội đồng nhân dân tỉnh kiểm tra, giám sát việc thực hiện Nghị quyết.]",
+          "score": 0.689
+        },
+        {
+          "chunk_id": "5d228825-cb26-5729-b81a-84a651a529d2",
+          "citation": "[07/2020/NQ-HĐND, Điều 1. Ban hành kèm theo Nghị quyết này Quy định một số nội dung chi và mức chi từ ngân sách nhà nước để thực hiện Đề án “Hỗ trợ hệ sinh thái khởi nghiệp đổi mới sáng tạo quốc gia đến năm 2025” trên địa bàn tỉnh Bình Định theo quy định tại Quyết định số 844/QĐ-TTg ngày 18 tháng 5 năm 2016 của Thủ tướng Chính phủ.]",
+          "score": 0.672
+        },
+        {
+          "chunk_id": "fe119347-105b-5d50-91f2-3b18b1eb4eda",
+          "citation": "[07/2020/NQ-HĐND, Điều 2. Ủy ban nhân dân tỉnh có trách nhiệm tổ chức triển khai thực hiện Nghị quyết.]",
+          "score": 0.6573
+        },
+        {
+          "chunk_id": "987fc6d4-4d42-5425-8bc9-0cfd04edb6d5",
+          "citation": "[07/2020/NQ-HĐND, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6528
+        },
+        {
+          "chunk_id": "f8094fa4-7cb0-5c74-a42f-18d121a49e6a",
+          "citation": "[07/2020/NQ-HĐND, Điều 2. Đối tượng áp dụng, Khoản 2]",
+          "score": 0.6435
+        }
+      ],
+      "retrieval": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      "e2e_ms": 10479.41,
+      "answer": "Nghị quyết 07/2020/NQ-HĐND của tỉnh Bình Định ban hành nhằm thực hiện Đề án “Hỗ trợ hệ sinh thái khởi nghiệp đổi mới sáng tạo quốc gia đến năm 2025” trên cơ sở quyết định của Thủ tướng Chính phủ tại Quyết định số 844/QĐ-TTg ngày 18 tháng 5 năm 2016.\n\nTrích dẫn nguồn: [07/2020/NQ-HĐND, Điều 1, Khoản 1].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.8,
+        "reason": "The system provided an accurate and faithful answer based on the context, though the most direct context appeared at the second position."
+      }
+    },
+    {
+      "id": "q052",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Tại thành phố Hải Phòng, đối tượng doanh nghiệp nào thực hiện dự án sản xuất, kinh doanh, dịch vụ khoa học và công nghệ nhằm tạo ra sản phẩm, hàng hóa từ kết quả nghiên cứu được hưởng chính sách ưu đãi về thuê đất, thuê mặt nước?",
+      "retrieval_ms": 400.73,
+      "retrieved": [
+        {
+          "chunk_id": "10b511c1-7b3b-5476-b7ac-9e9d6c1bac0a",
+          "citation": "[17/2025/NQ-HĐND, Điều 2. Đối tượng áp dụng]",
+          "score": 0.7661
+        },
+        {
+          "chunk_id": "7a1c21f0-f021-5bc4-b5f4-5a29f822824e",
+          "citation": "[17/2025/NQ-HĐND, Điều 4. Đối tượng, nội dung, mức và thời gian hưởng ưu đãi]",
+          "score": 0.7422
+        },
+        {
+          "chunk_id": "879e6f86-ce00-59f0-8d6f-107dca02d33d",
+          "citation": "[17/2025/NQ-HĐND, Điều 3. Tiêu chí hưởng ưu đãi]",
+          "score": 0.7372
+        },
+        {
+          "chunk_id": "44ca4dc9-d4fb-5e92-9788-39c20a4f7882",
+          "citation": "[17/2025/NQ-HĐND, Điều 1. Phạm vi điều chỉnh]",
+          "score": 0.6737
+        },
+        {
+          "chunk_id": "ca6ce80b-9784-5498-a98a-7cf07e4668e3",
+          "citation": "[17/2025/NQ-HĐND, Điều 5. Tổ chức thực hiện]",
+          "score": 0.647
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 10181.66,
+      "answer": "Theo Nghị quyết 17/2025/NQ-HĐND, đối tượng doanh nghiệp được hưởng chính sách ưu đãi về thuê đất, thuê mặt nước là doanh nghiệp khoa học và công nghệ thực hiện dự án sản xuất, kinh doanh, dịch vụ khoa học và công nghệ nhằm tạo ra sản phẩm, hàng hóa từ kết quả nghiên cứu. Cụ thể, theo Điều 2, Khoản 1 của Nghị quyết này:\n\n[Nghị quyết 17/2025/NQ-HĐND, Điều 2, Khoản 1]",
+      "citation_in_context": 0.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system provided a completely accurate and well-supported answer based on the retrieved contexts."
+      }
+    },
+    {
+      "id": "q053",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Theo Nghị quyết 13/2023/NQ-HĐND của Thành phố Hồ Chí Minh, thời gian hỗ trợ kinh phí trả tiền công lao động trực tiếp cho mỗi doanh nghiệp khởi nghiệp đổi mới sáng tạo là bao lâu?",
+      "retrieval_ms": 417.36,
+      "retrieved": [
+        {
+          "chunk_id": "1ddea353-36a0-5bb7-bb12-49889ecfabfb",
+          "citation": "[13/2023/NQ-HĐND, Điều 8. Mức chi hỗ trợ đối với doanh nghiệp khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.7572
+        },
+        {
+          "chunk_id": "8551f1c0-ec72-5952-ab2d-90c69209b71e",
+          "citation": "[13/2023/NQ-HĐND, Điều 8. Mức chi hỗ trợ đối với doanh nghiệp khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.7554
+        },
+        {
+          "chunk_id": "d76b7d6e-a412-5f74-801d-70978f6f01a3",
+          "citation": "[16/2025/NQ-HĐND, Điều 5. Hỗ trợ hình thành doanh nghiệp khởi nghiệp sáng tạo, Khoản 4]",
+          "score": 0.7209
+        },
+        {
+          "chunk_id": "6b2794fb-f4e8-527b-9bb9-5fc2e9c64059",
+          "citation": "[11/2020/NQ-HĐND, Điều 8. Nội dung và mức chi hỗ trợ đối với doanh nghiệp khởi nghiệp đổi mới sáng tạo, Khoản 1]",
+          "score": 0.7075
+        },
+        {
+          "chunk_id": "e4e0fe70-bc91-5d6e-9450-ef8a18f7b1c2",
+          "citation": "[13/2023/NQ-HĐND, Điều 8. Mức chi hỗ trợ đối với doanh nghiệp khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.7007
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 8302.47,
+      "answer": "Theo Nghị quyết 13/2023/NQ-HĐND của Thành phố Hồ Chí Minh, thời gian hỗ trợ kinh phí trả tiền công lao động trực tiếp cho mỗi doanh nghiệp khởi nghiệp đổi mới sáng tạo là 01 năm/doanh nghiệp. [13/2023/NQ-HĐND, Điều 8, Khoản 2]",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "reason": "The system answer is completely faithful to the retrieved contexts and accurately answers the question."
+      }
+    },
+    {
+      "id": "q054",
+      "category": "factoid",
+      "answerable": true,
+      "question": "Mức chi thuê chuyên gia trong nước tối đa là bao nhiêu đối với các khóa đào tạo khởi nghiệp đổi mới sáng tạo tại tỉnh An Giang đến năm 2025?",
+      "retrieval_ms": 558.38,
+      "retrieved": [
+        {
+          "chunk_id": "7d9cf2fe-d66d-55ea-9705-317cb82625f0",
+          "citation": "[20/2020/NQ-HĐND, Điều 4. Nội dung và mức chi để phát triển hoạt động đào tạo, nâng cao năng lực và dịch vụ cho khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.8497
+        },
+        {
+          "chunk_id": "09add7df-e8bf-5548-ad67-0f2f894997bb",
+          "citation": "[20/2020/NQ-HĐND, Điều 4. Nội dung và mức chi để phát triển hoạt động đào tạo, nâng cao năng lực và dịch vụ cho khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.8386
+        },
+        {
+          "chunk_id": "99f86d41-0cea-571a-9469-15447a03c942",
+          "citation": "[05/2021/NQ-HĐND, Điều 4. Nội dung và mức chi để phát triển hoạt động đào tạo, nâng cao năng lực và dịch vụ cho khởi nghiệp đổi mới sáng tạo, Khoản 2]",
+          "score": 0.8094
+        },
+        {
+          "chunk_id": "63cc627b-f594-5fd2-bb89-f54a77590c39",
+          "citation": "[07/2020/NQ-HĐND, Điều 4. Tổ chức thực hiện, Khoản 2]",
+          "score": 0.7937
+        },
+        {
+          "chunk_id": "c014234a-167f-5ae0-8e53-d80d16b20577",
+          "citation": "[22/2020/NQ-HĐND, Điều 3. Nội dung và mức chi cụ thể, Khoản 2]",
+          "score": 0.7924
+        }
+      ],
+      "retrieval": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      },
+      "e2e_ms": 9217.75,
+      "answer": "Mức chi thuê chuyên gia trong nước tối đa đối với các khóa đào tạo khởi nghiệp đổi mới sáng tạo tại tỉnh An Giang đến năm 2025 là 10.000.000 đồng/chuyên gia/khóa đào tạo. Theo [20/2020/NQ-HĐND, Điều 4, Khoản 2].",
+      "citation_in_context": 1.0,
+      "judge": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 1.0,
+        "context_precision": 0.2,
+        "reason": "The system hallucinated the specific fee amount based on the provided contexts, as the top contexts for An Giang did not contain the 10,000,000 VND figure (that figure was found in Tiền Giang context)."
+      }
+    },
+    {
+      "id": "q055",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Người điều khiển xe mô tô vượt đèn đỏ bị xử phạt vi phạm hành chính bao nhiêu tiền?",
+      "retrieval_ms": 681.17,
+      "retrieved": [
+        {
+          "chunk_id": "eab292fa-c13d-5706-b23a-68867e612d62",
+          "citation": "[82/2020/NĐ-CP, Điều 22. Hành vi vi phạm quy định của đấu giá viên, Khoản 3]",
+          "score": 0.5681
+        },
+        {
+          "chunk_id": "e50af2c6-910a-592e-9797-bfa62a1b5681",
+          "citation": "[82/2020/NĐ-CP, Điều 4. Quy định về mức phạt tiền, thẩm quyền phạt tiền đối với cá nhân, tổ chức, Khoản 1]",
+          "score": 0.5649
+        },
+        {
+          "chunk_id": "932d9773-6435-50c6-a1f2-376288668899",
+          "citation": "[82/2020/NĐ-CP, Điều 48. Hành vi vi phạm quy định về hoạt động phổ biến, giáo dục pháp luật, Khoản 1]",
+          "score": 0.5617
+        },
+        {
+          "chunk_id": "db74ea94-79d1-5969-bd01-44b828c49e1a",
+          "citation": "[82/2020/NĐ-CP, Điều 56. Hành vi vi phạm quy định về yêu cầu bồi thường và giải quyết yêu cầu bồi thường, Khoản 4]",
+          "score": 0.558
+        },
+        {
+          "chunk_id": "216d5e34-2ff0-5808-b119-b5e4b311c3ef",
+          "citation": "[82/2020/NĐ-CP, Điều 4. Quy định về mức phạt tiền, thẩm quyền phạt tiền đối với cá nhân, tổ chức, Khoản 2]",
+          "score": 0.5573
+        }
+      ],
+      "e2e_ms": 8140.9,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất.\n\nTài liệu cung cấp chỉ đề cập đến các quy định về xử phạt vi phạm hành chính trong một số lĩnh vực như bổ trợ tư pháp, hành chính tư pháp, hôn nhân và gia đình, thi hành án dân sự, phá sản doanh nghiệp, hợp tác xã. Không có thông tin liên quan đến việc xử phạt vi phạm hành chính đối với hành vi điều khiển xe mô tô vượt đèn đỏ.",
+      "refused": true
+    },
+    {
+      "id": "q056",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Điều kiện kết hôn theo Luật Hôn nhân và Gia đình quy định độ tuổi tối thiểu đối với nam và nữ là bao nhiêu?",
+      "retrieval_ms": 591.74,
+      "retrieved": [
+        {
+          "chunk_id": "633d98b4-bbe1-5813-932f-d525fcacb07d",
+          "citation": "[82/2020/NĐ-CP, Điều 58. Hành vi tảo hôn, tổ chức tảo hôn]",
+          "score": 0.5826
+        },
+        {
+          "chunk_id": "082041a6-f277-563f-9d35-6c18cdf7d963",
+          "citation": "[11/2022/NQ-HĐND, Điều 4. Điều kiện và mức hỗ trợ đưa lao động trẻ về làm việc tại tổ chức kinh tế tập thể, Khoản 1]",
+          "score": 0.5622
+        },
+        {
+          "chunk_id": "9fb836ca-e28c-589b-b0fa-19e49d68fd2d",
+          "citation": "[45/2021/NĐ-CP, Điều 22. Điều kiện cho vay, Khoản 2]",
+          "score": 0.5559
+        },
+        {
+          "chunk_id": "1f5efc9f-d558-5079-9226-de58b1caea55",
+          "citation": "[82/2020/NĐ-CP, Điều 59. Hành vi vi phạm quy định về kết hôn, ly hôn và vi phạm chế độ hôn nhân một vợ, một chồng, Khoản 2]",
+          "score": 0.5488
+        },
+        {
+          "chunk_id": "7bda7da5-e7e1-54d4-9417-1cbef079ae4a",
+          "citation": "[12/2023/NQ-HĐND, Điều 2. Đối tượng áp dụng]",
+          "score": 0.5382
+        }
+      ],
+      "e2e_ms": 8927.44,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất.\n\nTài liệu chỉ đề cập đến độ tuổi tối thiểu để được hỗ trợ đưa lao động trẻ về làm việc tại tổ chức kinh tế tập thể [12/2023/NQ-HĐND, Điều 2, Khoản 1] và độ tuổi tối thiểu để vay vốn từ Quỹ hỗ trợ phát triển hợp tác xã [45/2021/NĐ-CP, Điều 22, Khoản 2], nhưng không có thông tin về độ tuổi tối thiểu để kết hôn theo Luật Hôn nhân và Gia đình.",
+      "refused": true
+    },
+    {
+      "id": "q057",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Thời hạn thực hiện nghĩa vụ quân sự tại ngũ trong thời bình đối với công dân là bao nhiêu tháng?",
+      "retrieval_ms": 494.69,
+      "retrieved": [
+        {
+          "chunk_id": "318a7c4c-be55-53c7-b233-5a769043cec2",
+          "citation": "[80/2021/TT-BQP, Điều 9. Thời hạn định kỳ chuyển đổi]",
+          "score": 0.6307
+        },
+        {
+          "chunk_id": "70afb897-2116-5549-8040-73d74a03dc8b",
+          "citation": "[80/2021/TT-BQP, Điều 7. Thời hạn]",
+          "score": 0.6163
+        },
+        {
+          "chunk_id": "68c36f74-db00-568e-89e7-3830dd30df91",
+          "citation": "[80/2021/TT-BQP, Điều 11. Những trường hợp chưa hoặc không thực hiện định kỳ chuyển đổi vị trí công tác; chuyển đổi vị trí công tác trong trường hợp đặc biệt, Khoản 2]",
+          "score": 0.5811
+        },
+        {
+          "chunk_id": "d300ef8f-2127-5c41-a814-643de58720e7",
+          "citation": "[01/2022/TT-BQP, Điều 17. Bổ nhiệm, bổ nhiệm lại, kéo dài thời gian giữ chức vụ, điều động, luân chuyển, từ chức, miễn nhiệm, thôi giữ chức, đình chỉ chức vụ, khen thưởng, kỷ luật, chuyển ra ngoài quân đội, kéo dài thời gian phục vụ tại ngũ, Khoản 3]",
+          "score": 0.5693
+        },
+        {
+          "chunk_id": "1377a56c-bca7-5ad0-acef-d37ce1f7b21e",
+          "citation": "[80/2021/TT-BQP, Điều 15. Trách nhiệm thi hành, Khoản 2]",
+          "score": 0.5685
+        }
+      ],
+      "e2e_ms": 11100.43,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất.\n\nTài liệu chỉ đề cập đến các quy định về thời hạn định kỳ chuyển đổi vị trí công tác, thời hạn không được thành lập, giữ chức danh, chức vụ quản lý, điều hành doanh nghiệp, hợp tác xã, và trách nhiệm thi hành các quy định. Tài liệu không đề cập đến thời hạn thực hiện nghĩa vụ quân sự tại ngũ trong thời bình đối với công dân.",
+      "refused": true
+    },
+    {
+      "id": "q058",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Mức hình phạt tối đa đối với tội trộm cắp tài sản theo Bộ luật Hình sự là bao nhiêu năm tù?",
+      "retrieval_ms": 1619.52,
+      "retrieved": [
+        {
+          "chunk_id": "216d5e34-2ff0-5808-b119-b5e4b311c3ef",
+          "citation": "[82/2020/NĐ-CP, Điều 4. Quy định về mức phạt tiền, thẩm quyền phạt tiền đối với cá nhân, tổ chức, Khoản 2]",
+          "score": 0.5657
+        },
+        {
+          "chunk_id": "e39f34e7-6096-5b90-9dec-92ac3844bd33",
+          "citation": "[82/2020/NĐ-CP, Điều 64. Hành vi vi phạm quy định trong lĩnh vực thi hành án dân sự, Khoản 4]",
+          "score": 0.5581
+        },
+        {
+          "chunk_id": "7dac1e54-63bd-56dc-834d-26ff7aeff22d",
+          "citation": "[117/2024/NĐ-CP, Điều 17a. Vi phạm hành chính về phòng, chống rửa tiền, tài trợ khủng bố và tài trợ phổ biến vũ khí hủy diệt hàng loạt trong lĩnh vực bổ trợ tư pháp, Khoản 3]",
+          "score": 0.5581
+        },
+        {
+          "chunk_id": "52e4ae21-876c-549e-ad81-17beccc3f4dc",
+          "citation": "[82/2020/NĐ-CP, Điều 64. Hành vi vi phạm quy định trong lĩnh vực thi hành án dân sự, Khoản 5]",
+          "score": 0.5505
+        },
+        {
+          "chunk_id": "d9dcd654-0ac7-5ed1-b060-a6bb5fe7f0e7",
+          "citation": "[117/2024/NĐ-CP, Điều 17a. Vi phạm hành chính về phòng, chống rửa tiền, tài trợ khủng bố và tài trợ phổ biến vũ khí hủy diệt hàng loạt trong lĩnh vực bổ trợ tư pháp, Khoản 5]",
+          "score": 0.5501
+        }
+      ],
+      "e2e_ms": 12478.8,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất.\n\nTài liệu chỉ đề cập đến các mức phạt tiền và thẩm quyền phạt tiền trong một số lĩnh vực như thi hành án dân sự, phá sản doanh nghiệp, hợp tác xã, và vi phạm hành chính về phòng, chống rửa tiền, tài trợ khủng bố và tài trợ phổ biến vũ khí hủy diệt hàng loạt trong lĩnh vực bổ trợ tư pháp. Tài liệu không đề cập đến mức hình phạt tối đa đối với tội trộm cắp tài sản theo Bộ luật Hình sự.",
+      "refused": true
+    },
+    {
+      "id": "q059",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Thời hạn bảo hộ quyền tác giả đối với tác phẩm văn học nghệ thuật kéo dài bao lâu sau khi tác giả qua đời?",
+      "retrieval_ms": 409.78,
+      "retrieved": [
+        {
+          "chunk_id": "90ced3d9-6c33-52d0-b4d5-21d1740ab76f",
+          "citation": "[21/2025/TT-BVHTTDL, Điều 26. Hiệu lực thi hành, Khoản 1]",
+          "score": 0.5963
+        },
+        {
+          "chunk_id": "f5608071-8761-588d-930b-9cd7b1c124c1",
+          "citation": "[21/2025/TT-BVHTTDL, Điều 26. Hiệu lực thi hành, Khoản 1]",
+          "score": 0.5758
+        },
+        {
+          "chunk_id": "aa47c5b1-fc4f-51fe-a7a1-788cee5d441e",
+          "citation": "[21/2025/TT-BVHTTDL, Điều 26. Hiệu lực thi hành, Khoản 2]",
+          "score": 0.5733
+        },
+        {
+          "chunk_id": "e31c7ea7-43f2-56c0-94e3-6f69b6d86f5f",
+          "citation": "[21/2025/TT-BVHTTDL, Điều 26. Hiệu lực thi hành, Khoản 1]",
+          "score": 0.5707
+        },
+        {
+          "chunk_id": "dac7df3f-f432-5355-8774-bdeed60afb16",
+          "citation": "[21/2025/TT-BVHTTDL, Điều 26. Hiệu lực thi hành, Khoản 1]",
+          "score": 0.5686
+        }
+      ],
+      "e2e_ms": 10217.52,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất.\n\nTài liệu chỉ đề cập đến quy trình chuyển đổi chủ sở hữu quyền tác giả, thay đổi tên tác phẩm, thay đổi thông tin về tác giả và chủ sở hữu quyền tác giả, nhưng không có thông tin về thời hạn bảo hộ quyền tác giả đối với tác phẩm văn học nghệ thuật.",
+      "refused": true
+    },
+    {
+      "id": "q060",
+      "category": "unanswerable",
+      "answerable": false,
+      "question": "Thủ tục cấp sổ đỏ lần đầu cho đất ở nông thôn cần nộp hồ sơ tại cơ quan nào?",
+      "retrieval_ms": 524.86,
+      "retrieved": [
+        {
+          "chunk_id": "d3d237c5-dff9-5473-8d2a-cea6dc2c3a1f",
+          "citation": "[01/2025/TT-NHNN, Điều 9. Trình tự cấp Giấy phép lần đầu, Khoản 1]",
+          "score": 0.623
+        },
+        {
+          "chunk_id": "0a7eb17a-2143-551e-b20d-9e97b1557920",
+          "citation": "[01/2025/TT-NHNN, Điều 5. Nguyên tắc lập và gửi hồ sơ, Khoản 6]",
+          "score": 0.6175
+        },
+        {
+          "chunk_id": "44fec098-8d2c-5fa6-bc9a-f5034f78af58",
+          "citation": "[01/2025/TT-NHNN, Điều 9. Trình tự cấp Giấy phép lần đầu, Khoản 3]",
+          "score": 0.6149
+        },
+        {
+          "chunk_id": "891dd5eb-f92f-52f2-ac5c-7f9ddf96dc6f",
+          "citation": "[01/2025/TT-NHNN, Điều 9. Trình tự cấp Giấy phép lần đầu, Khoản 2]",
+          "score": 0.6037
+        },
+        {
+          "chunk_id": "0ef36fb9-9502-57ac-8b96-46eb5f568a3f",
+          "citation": "[01/2025/TT-NHNN, Điều 13. Thông báo thông tin về cấp Giấy phép lần đầu, cấp đổi Giấy phép cho cơ quan đăng ký kinh doanh]",
+          "score": 0.6028
+        }
+      ],
+      "e2e_ms": 8925.57,
+      "answer": "Không tìm thấy đủ căn cứ trong các văn bản pháp luật được truy xuất. Ngữ cảnh pháp luật chỉ đề cập đến quy định về cấp Giấy phép lần đầu cho quỹ tín dụng nhân dân, không có thông tin liên quan đến thủ tục cấp sổ đỏ lần đầu cho đất ở nông thôn.",
+      "refused": true
+    }
+  ]
+}

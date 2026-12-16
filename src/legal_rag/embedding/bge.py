@@ -36,7 +36,7 @@ class BGEEmbedder:
         get_dim = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
         dim = get_dim()
         if dim is None:
-            raise RuntimeError(f"Không xác định được số chiều vector của model {self.model_name}")
+            raise RuntimeError(f"Could not determine embedding dimension for model {self.model_name}")
         return int(dim)
 
     def embed_documents(

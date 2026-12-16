@@ -39,7 +39,7 @@ class RetrievalConfig(BaseModel):
 
 class LLMConfig(BaseModel):
     provider: Literal["gemini", "openai", "ollama", "none"] = "gemini"
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-3.5-flash-lite"
     temperature: float = 0.1
     max_tokens: int = 1024
     timeout: float = 60.0
@@ -74,7 +74,7 @@ def load_settings(config_path: str | Path | None = None) -> Settings:
     explicit = config_path is not None or bool(env_cfg)
     cfg_path = Path(config_path or env_cfg or "config.yaml")
     if explicit and not cfg_path.exists():
-        raise FileNotFoundError(f"Không tìm thấy file config: {cfg_path}")
+        raise FileNotFoundError(f"Config file not found: {cfg_path}")
 
     yaml_data: dict = {}
     if cfg_path.exists():

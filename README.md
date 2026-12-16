@@ -1,157 +1,202 @@
 # Vietnamese Legal RAG Assistant
 
-Hệ thống **Retrieval-Augmented Generation (RAG)** hỏi đáp văn bản pháp luật tiếng Việt thuộc lĩnh vực **Doanh nghiệp**, có trích dẫn nguồn chi tiết đến từng số hiệu văn bản, Điều và Khoản.
+A **Retrieval-Augmented Generation (RAG)** system for Vietnamese Enterprise Law Q&A with fine-grained citations down to the document number, Article (*Điều*), and Clause (*Khoản*).
 
-Dự án được xây dựng theo lộ trình tại [`rag_cv_roadmap.md`](rag_cv_roadmap.md): giữ lại phiên bản **P0 tự viết từ đầu** để chứng minh nền tảng, đồng thời phát triển phiên bản **P1 Baseline** sử dụng các thư viện thực tế (`BAAI/bge-m3`, `Qdrant`, `pydantic-settings`, `langchain-text-splitters`, và LLM qua API/local).
-
----
-
-## 1. Phạm vi dữ liệu
-
-- **Nguồn:** Bộ dữ liệu văn bản pháp luật tiếng Việt (`vohuutridung/vietnamese-legal-documents`), được lọc riêng theo lĩnh vực **Doanh nghiệp** bằng các script trong `scripts/`.
-- **Quy mô:** **469 văn bản pháp luật** (Luật, Nghị định, Thông tư, Quyết định...) lưu tại `data/doanh_nghiep_corpus.jsonl`.
-- **Metadata đi kèm mỗi văn bản:** `id`, `document_number` (số hiệu), `title`, `url`, `legal_type` (loại văn bản), `legal_sectors`, `issuing_authority` (cơ quan ban hành), `issuance_date` (ngày ban hành), `year` (năm), `content` (nội dung Markdown).
+Built following the engineering roadmap in [`rag_cv_roadmap.md`](rag_cv_roadmap.md): preserving the **P0 from-scratch NumPy/BoW implementation** alongside a **P1 production-library pipeline** (`BAAI/bge-m3`, `Qdrant`, `pydantic-settings`, `langchain-text-splitters`, and local/API LLMs) and a **P2 evaluation harness** with measured baseline metrics.
 
 ---
 
-## 2. Kiến trúc hệ thống (P1 Baseline)
+## 1. Dataset Scope
+
+- **Source:** Vietnamese Legal Documents dataset (`vohuutridung/vietnamese-legal-documents`), filtered for the **Enterprise (`Doanh nghiệp`)** sector via `scripts/`.
+- **Scale:** **469 legal documents** (Laws, Decrees, Circulars, Resolutions) stored in `data/doanh_nghiep_corpus.jsonl`, yielding **27,437 chunks**.
+- **Metadata per document:** `id`, `document_number`, `title`, `url`, `legal_type`, `legal_sectors`, `issuing_authority`, `issuance_date`, `year`, and full Markdown `content`.
+
+---
+
+## 2. System Architecture (P1 Baseline)
 
 ```mermaid
 flowchart LR
-    A["data/doanh_nghiep_corpus.jsonl\n(469 văn bản luật)"] --> B["Legal Chunker\nChương -> Mục -> Điều -> Khoản\n+ RecursiveCharacterTextSplitter"]
-    B --> C["Embedding Model\nBAAI/bge-m3 (1024-dim)\nsentence-transformers"]
+    A["data/doanh_nghiep_corpus.jsonl\n(469 legal documents)"] --> B["Legal Chunker\nChapter -> Section -> Article -> Clause\n+ RecursiveCharacterTextSplitter"]
+    B --> C["Embedding Model\nBAAI/bge-m3 (1024-dim, FP16 CUDA)\nsentence-transformers"]
     C --> D["Qdrant Vector Store\n(Local disk: qdrant_storage/)\nCosine + Metadata Filter"]
-    Q["Câu hỏi người dùng"] --> C
+    Q["User Question"] --> C
     C --> D
-    D -->|"Top-k chunks + citation"| E["Prompt Grounding\n+ LLM (Gemini / OpenAI / Ollama)"]
-    E --> F["Câu trả lời kèm trích dẫn\n[Số hiệu, Điều, Khoản]"]
+    D -->|"Top-k chunks + citation"| E["Grounded Prompt\n+ LLM (Ollama / Gemini / OpenAI)"]
+    E --> F["Answer with Inline Citations\n[Document No., Article, Clause]"]
 ```
 
 ---
 
-## 3. Những gì đã được triển khai
+## 3. What Has Been Implemented
 
-### 3.1. Lưu trữ bản P0 tự viết (`from_scratch/`)
-Toàn bộ code tự viết ban đầu (không dùng vector DB hay embedding model pretrained) được tách riêng vào thư mục `from_scratch/` để đối chiếu và làm bằng chứng hiểu bản chất từng bước của RAG:
-- `from_scratch/rag/loader.py`: đọc file JSONL/text.
-- `from_scratch/rag/chunker.py` & `from_scratch/rag/legal_chunker.py`: chunk theo từ và chunk theo cấu trúc văn bản luật.
-- `from_scratch/rag/embedder.py`: tokenize + vector hóa Bag-of-Words chuẩn hóa L2 bằng `numpy`.
-- `from_scratch/rag/retriever.py`: tính cosine similarity và xếp hạng top-k.
-- `from_scratch/rag/generator.py`: tạo prompt và `mock_llm`.
-- `from_scratch/main.py`: pipeline chạy thử trên 3 văn bản đầu tiên trong `data/doanh_nghiep_corpus.jsonl`.
+### 3.1. P0 From-Scratch Archive (`from_scratch/`)
+The original zero-vector-DB prototype is preserved under `from_scratch/` to demonstrate first-principles understanding of every RAG stage:
+- `from_scratch/rag/loader.py`: JSONL and plain-text corpus loader.
+- `from_scratch/rag/chunker.py` & `from_scratch/rag/legal_chunker.py`: word-window and Vietnamese legal structure chunkers.
+- `from_scratch/rag/embedder.py`: L2-normalized Bag-of-Words vectorizer in `numpy`.
+- `from_scratch/rag/retriever.py`: brute-force cosine similarity ranking.
+- `from_scratch/rag/generator.py`: prompt builder and `mock_llm`.
+- `from_scratch/main.py`: standalone runnable pipeline over the first 3 documents in `data/doanh_nghiep_corpus.jsonl`.
 
-### 3.2. Pipeline P1 với thư viện thật (`src/legal_rag/`)
+### 3.2. P1 Pipeline (`src/legal_rag/`)
 
-| Thành phần | File triển khai | Vai trò & Lý do lựa chọn |
+| Component | Implementation | Role & Design Rationale |
 |---|---|---|
-| **Configuration** | `src/legal_rag/config.py`, `config.yaml`, `.env.example` | Dùng `pydantic-settings` + `PyYAML` tách bạch cấu hình không nhạy cảm (`config.yaml`) và API key bí mật (`.env`), không hard-code tham số. |
-| **Loader** | `src/legal_rag/ingestion/loader.py` | Chuẩn hóa dữ liệu JSONL thành dataclass `LegalDocument` với đầy đủ metadata pháp lý. |
-| **Legal Chunker** | `src/legal_rag/ingestion/chunker.py` | Kết hợp **tách theo cấu trúc luật Việt Nam** (`Chương -> Mục -> Điều -> Khoản` kèm breadcrumb ngữ cảnh ở đầu chunk) và **`RecursiveCharacterTextSplitter`** (khi một khoản hoặc văn bản không chia Điều vượt quá `fallback_chunk_size`), giúp giữ nguyên ngữ nghĩa điều luật thay vì cắt ngang câu. Mỗi chunk có `chunk_id` xác định (UUID5) và nhãn trích dẫn chuẩn `[Số hiệu, Điều, Khoản]`. |
-| **Embedder** | `src/legal_rag/embedding/bge.py` | Dùng `BAAI/bge-m3` qua `sentence-transformers` (hỗ trợ đa ngôn ngữ và tiếng Việt rất tốt, tự động dùng GPU CUDA nếu có hoặc fallback CPU). |
-| **Vector Store** | `src/legal_rag/retrieval/qdrant_store.py` | Lưu vector và metadata payload vào **Qdrant** (mặc định chạy local lưu xuống `qdrant_storage/`, có thể chuyển sang remote Qdrant Cloud qua `config.yaml`). Hỗ trợ lọc metadata theo `--legal-type` và `--year` ngay ở bước truy xuất. |
-| **Prompts & LLM** | `src/legal_rag/generation/prompts.py`, `src/legal_rag/generation/llm.py` | Ép LLM chỉ trả lời dựa trên ngữ cảnh được truy xuất, trích dẫn đúng `[Số hiệu, Điều, Khoản]`, và từ chối nếu thiếu căn cứ. Hỗ trợ 4 chế độ provider: `gemini`, `openai`, `ollama` (local) và `none` (chỉ kiểm tra retrieval, không cần API key). |
-| **CLI Entrypoints** | `ingest.py`, `query.py` | Hai lệnh tách biệt cho pha **Indexing** (`ingest.py`) và pha **Query/Hỏi đáp** (`query.py` hỗ trợ hỏi 1 câu hoặc chế độ tương tác REPL). |
+| **Configuration** | `src/legal_rag/config.py`, `config.yaml`, `.env.example` | Uses `pydantic-settings` + `PyYAML` to separate non-secret defaults (`config.yaml`) from API keys (`.env`) with `CONFIG_PATH` support. |
+| **Loader** | `src/legal_rag/ingestion/loader.py` | Parses JSONL records into typed `LegalDocument` objects with full legal metadata. |
+| **Legal Chunker** | `src/legal_rag/ingestion/chunker.py` | Splits by Vietnamese legal hierarchy (`Chương -> Mục -> Điều -> Khoản` with a contextual breadcrumb header) and falls back to `RecursiveCharacterTextSplitter` for oversized clauses or unstructured documents. Assigns deterministic UUID5 `chunk_id`s and standardized `[Document No., Article, Clause]` citations. |
+| **Embedder** | `src/legal_rag/embedding/bge.py` | Wraps `BAAI/bge-m3` via `sentence-transformers` with automatic CUDA detection and FP16 precision (`model.half()`) to fit comfortably alongside local LLMs on an 8 GB GPU. |
+| **Vector Store** | `src/legal_rag/retrieval/qdrant_store.py` | Persists 1024-dim vectors and metadata payloads in **Qdrant** (local disk or remote URL), supporting metadata filtering on `--legal-type` and `--year`. |
+| **Prompts & LLM** | `src/legal_rag/generation/prompts.py`, `src/legal_rag/generation/llm.py` | Enforces strict context grounding, inline citations, and refusal on insufficient evidence. Unified `LLMClient` supports `ollama`, `gemini` (via `x-goog-api-key` header), `openai`, and `none` (retrieval-only). |
+| **CLI Entrypoints** | `ingest.py`, `query.py` | Separate CLIs for offline indexing (`ingest.py`) and single-shot or interactive REPL Q&A (`query.py`). |
+
+### 3.3. P2 Evaluation Harness (`eval/`)
+- `eval/generate_draft.py`: Stratified draft generator sampling across `Luật` (40%), `Nghị định` (30%), `Thông tư` (20%), and `Nghị quyết` (10%), covering `factoid`, `paraphrase`, `multi_clause`, and out-of-domain `unanswerable` questions.
+- `eval/metrics.py`: Chunk-size-invariant IR metrics (`Recall@k`, `MRR@k`, `nDCG@k` matched and deduplicated by `(document_number, article, clause)`), automated `citation_in_context_rate`, `is_refusal`, and `p50`/`p95` latency.
+- `eval/judge.py`: Lightweight RAGAS-aligned LLM-as-judge scoring `faithfulness`, `answer_relevancy`, and `context_precision` via `LLMClient` JSON mode.
+- `eval/run_eval.py`: Runs retrieval-only or full end-to-end evaluations and exports `eval/reports/<tag>.json` and `eval/reports/<tag>.md`.
 
 ---
 
-## 4. Cấu trúc thư mục dự án
+## 4. Repository Structure
 
 ```text
 vietnamese_legal_rag/
-├── config.yaml                 # Cấu hình model, chunking, Qdrant, LLM
-├── .env.example                # Mẫu biến môi trường cho API keys
-├── pyproject.toml              # Khai báo package & dependencies
-├── ingest.py                   # CLI index văn bản vào Qdrant
-├── query.py                    # CLI truy vấn & sinh câu trả lời có trích dẫn
-├── rag_cv_roadmap.md           # Lộ trình xây dựng dự án P0 -> P6
+├── config.yaml                 # Non-secret model, chunking, Qdrant, and LLM settings
+├── .env.example                # Environment variable template for API keys
+├── pyproject.toml              # Package metadata & dependencies
+├── ingest.py                   # CLI to chunk, embed, and index corpus into Qdrant
+├── query.py                    # CLI for cited legal Q&A (single query or REPL)
+├── rag_cv_roadmap.md           # Project roadmap (P0 -> P6)
 ├── README.md
-├── from_scratch/               # P0: Bản RAG tự viết bằng NumPy & Bag-of-Words
+├── from_scratch/               # P0: Pure NumPy & Bag-of-Words RAG
 │   ├── main.py
 │   └── rag/
-├── src/legal_rag/              # P1: Package RAG dùng thư viện thật
+├── src/legal_rag/              # P1: Library-backed RAG package
 │   ├── config.py
 │   ├── ingestion/              # loader.py, chunker.py
 │   ├── embedding/              # bge.py (BAAI/bge-m3)
 │   ├── retrieval/              # qdrant_store.py
 │   └── generation/             # prompts.py, llm.py
-├── scripts/                    # Script tải và lọc dữ liệu từ Hugging Face
+├── eval/                       # P2: Golden dataset, metrics, judge, and reports
+│   ├── generate_draft.py
+│   ├── metrics.py
+│   ├── judge.py
+│   ├── run_eval.py
+│   ├── golden_dataset.jsonl    # 60 manually verified evaluation samples
+│   └── reports/                # baseline-p1.json & baseline-p1.md
+├── tests/                      # Automated unit tests (pytest)
+│   ├── test_pipeline.py
+│   └── test_eval_metrics.py
+├── scripts/                    # Hugging Face dataset filtering & fetching scripts
 │   ├── explore_metadata.py
 │   └── fetch_content.py
-└── data/                       # Dữ liệu JSONL & Parquet (ignored trong git)
+└── data/                       # JSONL & Parquet corpus files (gitignored)
 ```
 
 ---
 
-## 5. Hướng dẫn cài đặt và sử dụng
+## 5. Setup & Usage
 
-### Bước 1: Tạo môi trường ảo & cài đặt dependencies
+### Step 1: Create a virtual environment & install dependencies
 ```powershell
-# Tạo & kích hoạt môi trường ảo tách biệt hoàn toàn với Python global
+# Create and activate an isolated virtual environment
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 
-# Cài PyTorch hỗ trợ CUDA (khuyến nghị nếu máy có GPU NVIDIA)
+# Install CUDA-enabled PyTorch (recommended for NVIDIA GPUs)
 pip install torch --index-url https://download.pytorch.org/whl/cu124
 
-# Cài đặt toàn bộ dependencies và package ở chế độ editable
+# Install package and dependencies in editable mode
 pip install -e .
 ```
-*(Nếu máy chỉ chạy CPU, có thể bỏ qua bước cài `torch --index-url ...` và chạy thẳng `pip install -e .`.)*
+*(On CPU-only machines, skip the `torch --index-url ...` line and run `pip install -e .` directly.)*
 
-### Bước 2: Cấu hình LLM (mặc định dùng Ollama local)
-Mặc định `config.yaml` đang cấu hình chạy **Ollama local** với model `qwen2.5:7b` (không cần API key):
+### Step 2: Configure LLM provider (defaults to local Ollama)
+`config.yaml` defaults to **local Ollama** with `qwen2.5:7b` (no API key required):
 ```bash
 ollama pull qwen2.5:7b
 ```
-Nếu muốn chuyển sang API cloud (`gemini` hoặc `openai`), sao chép `.env.example` thành `.env`, điền `GEMINI_API_KEY` / `OPENAI_API_KEY` và chỉnh `llm.provider` trong `config.yaml` (hoặc truyền `--provider none` để chỉ kiểm tra retrieval).
+To use cloud APIs (`gemini` or `openai`) or the Gemini judge in P2, copy `.env.example` to `.env`, set `GEMINI_API_KEY` / `OPENAI_API_KEY`, and optionally update `llm.provider` in `config.yaml` (or pass `--provider none` for retrieval-only checks).
 
-### Bước 3: Chạy thử bản P0 tự viết (tùy chọn)
+### Step 3: Run the P0 from-scratch demo (optional)
 ```bash
 python from_scratch/main.py
 ```
 
-### Bước 4: Index dữ liệu vào Qdrant (`ingest.py`)
-Thử nghiệm nhanh trên 5 văn bản đầu tiên trước khi index toàn bộ 469 văn bản:
+### Step 4: Index the corpus into Qdrant (`ingest.py`)
+Quick smoke test on the first 5 documents:
 ```bash
 python ingest.py --limit 5 --recreate
 ```
-Khi đã kiểm tra ổn, chạy index toàn bộ 469 văn bản:
+Index all 469 documents (27,437 chunks):
 ```bash
 python ingest.py --recreate
 ```
-*(Lần chạy đầu sẽ tự tải trọng số `BAAI/bge-m3` từ Hugging Face về cache máy của bạn.)*
 
-### Bước 5: Đặt câu hỏi (`query.py`)
-Hỏi một câu cụ thể (kèm hiển thị các chunk ngữ cảnh và điểm cosine):
+### Step 5: Ask legal questions (`query.py`)
+Ask a question and inspect retrieved chunks + cosine scores:
 ```bash
 python query.py "Thủ tục tuyên bố doanh nghiệp phá sản được quy định như thế nào?" --show-context
 ```
-
-Chạy ở chế độ chỉ kiểm tra retrieval (không cần API key LLM):
+Retrieval-only mode (no LLM call):
 ```bash
 python query.py "Thủ tục tuyên bố doanh nghiệp phá sản được quy định như thế nào?" --provider none --top-k 3 --show-context
 ```
-
-Lọc theo loại văn bản hoặc năm ban hành:
+Filter by document type or year:
 ```bash
 python query.py "Quyền và nghĩa vụ của quản tài viên là gì?" --legal-type "Nghị định" --year 2026
 ```
-
-Mở chế độ hỏi đáp tương tác (nhập từng câu hỏi trong terminal):
+Launch interactive REPL mode:
 ```bash
 python query.py
 ```
 
+### Step 6: Run evaluation & unit tests (`eval/` & `tests/`)
+Run unit tests:
+```bash
+pytest -q
+```
+Run fast retrieval-only evaluation:
+```bash
+python eval/run_eval.py --tag baseline-p1-retrieval --retrieval-only
+```
+Run full end-to-end evaluation (local Ollama `qwen2.5:7b` generator + Gemini judge):
+```bash
+python eval/run_eval.py --tag baseline-p1 --verified-only --judge-provider gemini
+```
+
 ---
 
-## 6. Tiến độ theo lộ trình (`rag_cv_roadmap.md`)
+## 6. Baseline P1 Evaluation Results (`eval/reports/baseline-p1.md`)
 
-| Giai đoạn | Trạng thái | Ghi chú |
+Evaluated on **60 manually verified questions** (**54** answerable across `factoid`, `paraphrase`, `multi_clause`, and **6** out-of-domain `unanswerable` questions) using `ollama/qwen2.5:7b` as the generator and `gemini/gemini-3.5-flash-lite` as the judge (`top_k=5`):
+
+| Metric | Score |
+|---|---|
+| `Recall@1` / `Recall@3` / `Recall@5` | `0.6111` / `0.9167` / `0.9630` |
+| `MRR@5` | `0.7923` |
+| `nDCG@5` | `0.8340` |
+| `Faithfulness` (52/54 valid judge calls) | `0.9577` |
+| `Answer Relevancy` | `0.9698` |
+| `Context Precision` | `0.8731` |
+| `Citation-in-Context Rate` | `0.9259` |
+| `Unanswerable Refusal Rate` (6/6) | `1.0000` |
+| Retrieval Latency `p50` / `p95` | `159.0 ms` / `592.9 ms` |
+| End-to-End Latency `p50` / `p95` | `12.15 s` / `30.76 s` |
+
+---
+
+## 7. Roadmap Progress (`rag_cv_roadmap.md`)
+
+| Phase | Status | Notes |
 |---|---|---|
-| **P0 — RAG từ đầu** | ✅ Hoàn thành | Lưu tại `from_scratch/` (Bag-of-Words + cosine + legal chunker) |
-| **P1 — Baseline thư viện thật** | ✅ Hoàn thành | Đã index đủ **469 văn bản (27.437 chunk)** vào Qdrant (`BAAI/bge-m3` FP16 CUDA), sinh câu trả lời qua **Ollama `qwen2.5:7b`**, 5/5 `pytest` passed |
-| **P2 — Đánh giá & Metric** | ⏳ Tiếp theo | Tạo golden dataset 50–100 câu hỏi + `eval/run_eval.py` (`Recall@k`, `MRR`, `nDCG@k`, `RAGAS`) |
-| **P3 — Retrieval nâng cao + Ablation** | ⬜ Chưa làm | Hybrid search (BM25 + Dense + RRF), `bge-reranker-v2-m3`, query rewriting |
-| **P4 — Production hóa** | ⬜ Chưa làm | FastAPI + SSE streaming, Docker Compose, Langfuse/Phoenix, `pytest`, GitHub Actions CI |
-| **P5 — UI + Deploy** | ⬜ Chưa làm | Streamlit/Gradio UI, deploy demo, video 2 phút |
-| **P6 — Điểm cộng** | ⬜ Tùy chọn | Agentic RAG (`LangGraph`), fine-tune embedding tiếng Việt |
+| **P0 — RAG from scratch** | ✅ Done | Archived in `from_scratch/` (Bag-of-Words + cosine + legal chunker) |
+| **P1 — Library-backed baseline** | ✅ Done | Indexed **469 documents (27,437 chunks)** in Qdrant (`BAAI/bge-m3` FP16 CUDA), grounded answers via **Ollama `qwen2.5:7b`**, 11/11 `pytest` passing |
+| **P2 — Evaluation & metrics** | ✅ Done | Built `eval/` harness + **60 verified questions** (`eval/golden_dataset.jsonl`) + `baseline-p1` report (`Recall@5=0.9630`, `MRR@5=0.7923`, `Faithfulness=0.9577`) |
+| **P3 — Advanced retrieval & ablation** | ⏳ Next | Hybrid search (BM25 + Dense + RRF), `bge-reranker-v2-m3`, query rewriting, ablation table |
+| **P4 — Productionization** | ⬜ Planned | FastAPI + SSE streaming, Docker Compose, Langfuse/Phoenix tracing, guardrails, GitHub Actions CI |
+| **P5 — UI & deployment** | ⬜ Planned | Streamlit/Gradio UI with source scores & feedback, public demo, 2-minute walkthrough video |
+| **P6 — Bonus** | ⬜ Optional | Agentic RAG (`LangGraph`), Vietnamese legal embedding fine-tuning |
